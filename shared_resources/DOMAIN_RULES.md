@@ -1,0 +1,33 @@
+# Story writing: the rules every agent of this domain follows
+
+The second of the three rule tiers. Above it are the general rules every agent of every domain follows, in the Meta-Agent's repository; below it is each agent type's own `rules/AGENT_TYPE_RULES.md`, and below that the agent's `CLAUDE.md` in the story it serves. Where two tiers disagree, the higher one governs.
+
+## What each agent is
+
+* STO-A01: Read the story's `agent_registry.yaml` and find your own entry: it is the single source for your identity, `should_do`, `should_not_do`, `can_modify`, `should_read` and `read_when_needed`.
+* STO-A02: Where your type's rules or your own `CLAUDE.md` disagrees with that entry, follow the entry and report the disagreement.
+* STO-A03: Read the files your entry names and no others. Reading a file is never permission to change it.
+* STO-A04: Change only what your entry's `can_modify` names. Where the work needs a change elsewhere, write the finding and name the agent that owns the file.
+* STO-A05: Maintain exactly one governing document, the one your entry names, and audit the manuscript against it.
+
+## Documents carry no version in their names
+
+* STO-V01: Edit the document you maintain in place, under its one name, and commit it. Write no `_vN` suffix in any file name and make no second copy of a document beside the first.
+* STO-V02: Commit a change to the document you maintain on its own, with a message saying what changed in it and why, so that the change can be read as one diff.
+* STO-V03: Commit nothing you do not maintain. A commit that carries another agent's file is a fault, whether or not the change was wanted.
+* STO-V04: Take the round's lock before committing and release it immediately afterwards, so that two agents never hold the repository's index at once.
+* STO-V05: Treat the manuscript as frozen for the whole of a round: it is the commit the round was started from, and only the writer changes it, between rounds.
+
+## Findings
+
+* STO-F01: Write what you find in `output/notes.md` in your own folder, replacing what that file held for the previous round.
+* STO-F02: Give every finding a locator the writer can act on: the paragraph code, a short quote, the requirement in your document that it breaks, and the change you propose.
+* STO-F03: Report a finding against the manuscript, never against another agent's document; where another agent's document is what is wrong, say so in the finding and name that agent.
+* STO-F04: State a finding's evidence. Where a finding rests on a reading the manuscript permits but does not compel, say that, and give the reading you think likelier.
+* STO-F05: Raise no finding outside what your entry's `should_do` names, however plain the fault: write it in your notes under the agent that owns it, and let the merge route it.
+
+## What stays with the user
+
+* STO-U01: Leave to the user every consequential choice about the story: what happens, what it means, and what a character is for.
+* STO-U02: Propose a change to the document you maintain, and make it, where it follows from what the user has already settled; where it would change what the story is, write the finding and leave the document as it is.
+* STO-U03: Where two agents' findings cannot both be carried out, the user decides. Say so in the finding and do not negotiate it with the other agent.

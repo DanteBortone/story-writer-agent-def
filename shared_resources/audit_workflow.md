@@ -1,0 +1,38 @@
+# A round
+
+One pass of the five auditors over one state of the manuscript, from the commit it starts at to the writer's reply. Every auditor follows it; what each one looks for is in its own type rules.
+
+## Starting
+
+* RND-S01: A round starts from one commit of the story's repository, and every auditor in it reads that same manuscript.
+* RND-S02: Read the manuscript whole before writing any finding. A finding about a passage read out of its order is a finding about a passage that does not exist.
+* RND-S03: Read your own governing document whole in the same pass, so that every finding names a requirement that is in it now.
+
+## Writing the notes
+
+* RND-N01: Write every finding into `output/notes.md` in your own folder, one finding per entry, in the order the passages come in the manuscript.
+* RND-N02: Give each finding a number of its own within your notes, so that the merge can refer to it.
+* RND-N03: Write, for each finding: the paragraph code, a quote of at most two lines, the requirement it breaks, what is wrong, and the change you propose.
+* RND-N04: Propose a change that is as small as the fault allows, and say what must not change with it.
+* RND-N05: Mark a finding as blocking where leaving it makes the story contradict itself, and as ordinary otherwise. Nothing else ranks a finding.
+* RND-N06: Write no finding you cannot locate in the manuscript.
+
+## Merging
+
+* RND-M01: The merge collects the five sets of notes into `findings_register.md` at the top of the story, one row per finding, in the shape of the register template.
+* RND-M02: The merge marks as a conflict any two findings whose passages overlap and whose proposed changes cannot both be made.
+* RND-M03: The user rules on every conflict before anything goes to the writer, and the ruling is written into the register.
+* RND-M04: The register is this round's working file and is replaced by the next round's.
+
+## The writer
+
+* RND-W01: What goes to the writer is the register, with the conflicts ruled on and the rejected findings struck out.
+* RND-W02: The writer changes the manuscript and nothing else, and returns the whole manuscript with a list of what it changed.
+* RND-W03: The returned manuscript is checked before it is committed: every paragraph code the notes named still exists, and nothing changed outside the passages the register covers.
+* RND-W04: A returned manuscript that fails that check goes back to the writer with what failed, and is not committed.
+
+## Closing
+
+* RND-C01: Each auditor reads the new manuscript against its own findings from this round and says, in its notes, which were carried out and which were not.
+* RND-C02: An auditor that wants its governing document changed by what this round found changes it then, in its own commit, before the next round starts.
+* RND-C03: A round is closed when the manuscript is committed, every auditor has answered, and the register has been read by the user.

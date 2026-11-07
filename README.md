@@ -1,0 +1,26 @@
+# The story writing domain
+
+How each agent that works on a story does its job, whatever the story is. The stories themselves are elsewhere: one repository each, under `stories/` beside this folder.
+
+This repository takes the shape every domain's definitions take, which the Meta-Agent's `docs/domain_layout.md` states and `tools/domain_layout.py` checks.
+
+```text
+shared_resources/     what every agent of this domain reads or runs
+  DOMAIN_RULES.md       the rules of the domain, under the general rules and over a type's
+  audit_workflow.md     what a round is, from the commit it starts at to the writer's reply
+  findings_register_template.md   the shape of the merged note list
+  run_round.py          starts one container per auditor and waits for them
+<type>/rules/AGENT_TYPE_RULES.md  one folder per agent type, seven of them
+reader_mind_map/reader_knowledge_procedure.md   the five passes that auditor makes
+style/general_style.md                          the style that holds for every story
+diagrams/story_layout/                          the folders, drawn
+QUESTIONS.yaml        this domain's decisions, each with what prompted it
+```
+
+Five agent types audit a manuscript, each maintaining one document and auditing the manuscript against it: world rules, plot and themes and characters, story sequence, the reader's mind map, and style. The writer type is the one that changes the manuscript, which for "Known" is outside this system. The meta type is what the Meta-Agent adds when it works on this domain.
+
+**On your Mac:** on the host, from this folder. It prints what each auditor's container would be given and starts nothing.
+
+```bash
+python3 shared_resources/run_round.py ../stories/known --print
+```
