@@ -28,7 +28,10 @@ import shlex
 import subprocess
 import sys
 
-import yaml
+try:
+    import yaml
+except ModuleNotFoundError:          # a Mac's own Python carries no PyYAML
+    yaml = None
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import merge_audits  # noqa: E402
@@ -49,20 +52,30 @@ def fail(message):
     sys.exit(f"run_round: {message}")
 
 
-def config(root):
-    """The machine's settings, which hold the token's path and nothing this repository
-    should carry: a machine is not a domain."""
-    path = root / "system" / "config.yaml"
-    if not path.is_file():
-        fail(f"{path} is missing, so the token's path is not known")
-    return yaml.safe_load(path.read_text()) or {}
+def token_path(root):
+    """Where the sign-in token is kept, which is the machine's business and not this
+    repository's. STORY_TOKEN names the file, or `system/story_token` is it, or, where
+    this machine's Python has PyYAML, `system/config.yaml` names it as story.token. The
+    file itself is bound into no container: only what it holds is passed in."""
+    named = os.environ.get("STORY_TOKEN")
+    if named:
+        return pathlib.Path(named)
+    beside = root / "system" / "story_token"
+    if beside.is_file():
+        return beside
+    settings = root / "system" / "config.yaml"
+    if yaml and settings.is_file():
+        doc = yaml.safe_load(settings.read_text()) or {}
+        named = (doc.get("story") or {}).get("token")
+        if named:
+            return pathlib.Path(named)
+    return beside
 
 
-def auditors(story):
-    """The agents of this story that maintain a document and audit the manuscript, by the
-    name of the folder each one works in. The folder is read from the document the entry
-    may change, `story_sources/<folder>/<document>`, rather than from the entry's own key,
-    because the key names the role and the folder names the place."""
+def from_registry(story):
+    """The auditors the story's registry names, by the folder each works in: the folder
+    is read from the document the entry may change, `story_sources/<folder>/<document>`,
+    because the entry's key names the role and the folder names the place."""
     doc = yaml.safe_load((story / "agent_registry.yaml").read_text())
     found = {}
     for entry in (doc.get("agents") or {}).values():
@@ -70,11 +83,32 @@ def auditors(story):
             parts = str(path).split("/")
             if parts[0] == "story_sources" and len(parts) >= 3:
                 found[parts[1]] = entry
+    return found
+
+
+def from_folders(story):
+    """The same list read from the story itself: a folder that holds `output/` is an
+    agent's. It is what runs where this machine's Python has no PyYAML, and it can
+    include a folder the registry has not got, which the caller is told about."""
+    return {d.name: {} for d in sorted(story.iterdir()) if (d / "output").is_dir()}
+
+
+def auditors(story):
+    on_disk = from_folders(story)
+    if not yaml:
+        print("note: this Python has no PyYAML, so the auditors are read from the "
+              "story's folders rather than from its registry")
+        found = on_disk
+    else:
+        found = from_registry(story)
+        for name in sorted(set(on_disk) - set(found)):
+            print(f"note: {name}/ holds an output folder and the registry gives it no "
+                  f"document, so it is not run")
     if not found:
-        fail(f"{story}/agent_registry.yaml names no agent that maintains a source document")
+        fail(f"{story} has no agent that maintains a source document")
     for name in found:
-        if not (story / name).is_dir():
-            fail(f"{story}/{name} is missing, and the registry gives an agent a document in it")
+        if name not in on_disk:
+            fail(f"{story}/{name}/output is missing, and an agent's document belongs in it")
     return found
 
 
@@ -135,11 +169,12 @@ def main(argv=None):
 
     token = ""
     if not a.show:
-        token_path = ((config(root).get("story") or {}).get("token") or "")
-        if not token_path or not pathlib.Path(token_path).is_file():
-            fail("system/config.yaml names no readable story.token, and five containers "
-                 "would each stop at a sign-in no one is watching")
-        token = pathlib.Path(token_path).read_text().strip()
+        path = token_path(root)
+        if not path.is_file():
+            fail(f"no sign-in token at {path}: make one with `claude setup-token`, write "
+                 f"it there, and a container will stop at a sign-in nobody is watching "
+                 f"until you do (STORY_TOKEN names it elsewhere)")
+        token = path.read_text().strip()
 
     started = {}
     for name in names:
