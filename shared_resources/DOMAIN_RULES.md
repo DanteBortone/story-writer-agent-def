@@ -21,7 +21,7 @@ The second of the three rule tiers. Above it are the general rules every agent o
 
 ## Findings
 
-* STO-F01: Write what you find in `output/notes.md` in your own folder, replacing what that file held for the previous round.
+* STO-F01: Write what you find in `output/<your folder's name>_audit.md` in your own folder, replacing what that file held for the previous round.
 * STO-F02: Give every finding a locator the writer can act on: the paragraph code, a short quote, the requirement in your document that it breaks, and the change you propose.
 * STO-F03: Report a finding against the manuscript, never against another agent's document; where another agent's document is what is wrong, say so in the finding and name that agent.
 * STO-F04: State a finding's evidence. Where a finding rests on a reading the manuscript permits but does not compel, say that, and give the reading you think likelier.

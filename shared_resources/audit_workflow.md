@@ -10,17 +10,17 @@ One pass of the five auditors over one state of the manuscript, from the commit 
 
 ## Writing the notes
 
-* RND-N01: Write every finding into `output/notes.md` in your own folder, one finding per entry, in the order the passages come in the manuscript.
+* RND-N01: Write every finding into `output/<your folder's name>_audit.md` in your own folder, one finding per row, in the order the passages come in the manuscript.
 * RND-N02: Give each finding a number of its own within your notes, so that the merge can refer to it.
-* RND-N03: Write, for each finding: the paragraph code, a quote of at most two lines, the requirement it breaks, what is wrong, and the change you propose.
+* RND-N03: Write each finding as one row of a table whose columns are, in this order: the paragraph code, a quote of at most two lines, the requirement it breaks, what is wrong, the change you propose, and `blocking` or `ordinary`. The merge reads that table and nothing else in the file.
 * RND-N04: Propose a change that is as small as the fault allows, and say what must not change with it.
-* RND-N05: Mark a finding as blocking where leaving it makes the story contradict itself, and as ordinary otherwise. Nothing else ranks a finding.
+* RND-N05: Write `blocking` in the last column where leaving the finding makes the story contradict itself, and `ordinary` otherwise. Nothing else ranks a finding.
 * RND-N06: Write no finding you cannot locate in the manuscript.
 
 ## Merging
 
 * RND-M01: The merge collects the five sets of notes into `findings_register.md` at the top of the story, one row per finding, in the shape of the register template.
-* RND-M02: The merge marks as a conflict any two findings whose passages overlap and whose proposed changes cannot both be made.
+* RND-M02: The merge marks every paragraph that more than one auditor has a finding on, so that the user reads those rows together. It marks the overlap, not the conflict: whether two changes can both be made is a reading of what they ask for, and the merge does not read.
 * RND-M03: The user rules on every conflict before anything goes to the writer, and the ruling is written into the register.
 * RND-M04: The register is this round's working file and is replaced by the next round's.
 

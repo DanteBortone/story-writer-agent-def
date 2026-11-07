@@ -10,6 +10,7 @@ shared_resources/     what every agent of this domain reads or runs
   audit_workflow.md     what a round is, from the commit it starts at to the writer's reply
   findings_register_template.md   the shape of the merged note list
   run_round.py          starts one container per auditor and waits for them
+  merge_audits.py       collects their audits into the register, with its own checks
   diagrams/story_layout/  the folders, drawn
 <type>/rules/AGENT_TYPE_RULES.md  one folder per agent type, seven of them
 reader_mind_map/reader_knowledge_procedure.md   the five passes that auditor makes

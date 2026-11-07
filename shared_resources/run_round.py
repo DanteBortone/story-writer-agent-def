@@ -30,11 +30,15 @@ import sys
 
 import yaml
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import merge_audits  # noqa: E402
+
 HERE = pathlib.Path(__file__).resolve().parents[1]     # the domain repository
 WORKDIR = "/work"
 PROMPT = ("Audit the manuscript against the document you maintain, following your rules "
           "and shared_resources/audit_workflow.md, and write what you find into "
-          "output/notes.md in your own folder. Write nothing else.")
+          "output/<your folder's name>_audit.md in your own folder, in the table the "
+          "workflow gives. Write nothing else.")
 
 
 def fail(message):
@@ -151,8 +155,10 @@ def main(argv=None):
     if bad:
         fail(f"{len(bad)} auditor(s) ended badly: {', '.join(bad)}; "
              f"each one's output/session.log says what happened")
-    print(f"{len(started)} auditor(s) finished; merge their notes next")
-    return 0
+    print(f"{len(started)} auditor(s) finished")
+    # The register is written even when an auditor wrote nothing: it names the auditor
+    # that did, which is the only place that absence is visible.
+    return merge_audits.main([str(story)])
 
 
 if __name__ == "__main__":
