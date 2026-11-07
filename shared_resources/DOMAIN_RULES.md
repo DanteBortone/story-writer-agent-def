@@ -4,11 +4,11 @@ The second of the three rule tiers. Above it are the general rules every agent o
 
 ## What each agent is
 
-* STO-A01: Read the story's `agent_registry.yaml` and find your own entry: it is the single source for your identity, `should_do`, `should_not_do`, `can_modify`, `should_read` and `read_when_needed`.
-* STO-A02: Where your type's rules or your own `CLAUDE.md` disagrees with that entry, follow the entry and report the disagreement.
-* STO-A03: Read the files your entry names and no others. Reading a file is never permission to change it.
-* STO-A04: Change only what your entry's `can_modify` names. Where the work needs a change elsewhere, write the finding and name the agent that owns the file.
-* STO-A05: Maintain the governing document your entry names, and no other, and audit the manuscript against it. The style auditor maintains two, one of them in the domain's own repository.
+* STO-A01: Your folder in the story carries your name, and it is the one folder you write: your document in its `output/`, your audit beside that, your scratch and your inbox. No table says so anywhere, because the layout is what says it.
+* STO-A02: Your type is the folder of the same name in the domain's own repository, which is where your rules and anything your type carries for every story come from.
+* STO-A03: Read every other agent's `output/` folder and change nothing in it. Reading is never permission to write, and a container gives you the others read-only, so an attempt fails rather than succeeding quietly.
+* STO-A04: Where the work needs a change in another agent's folder, write the finding and name that agent. Where it needs a change in the manuscript, write the finding: nobody but the writer changes the manuscript.
+* STO-A05: Maintain the one document in your own `output/` folder and audit the manuscript against it. The style auditor maintains a second, in the domain's own repository, which is the style kept for every story.
 * STO-A06: Never change a document you maintain in order to make a finding go away. Where the manuscript is right and the document is wrong, write the finding first, then change the document in a commit of its own whose message says what in the manuscript changed it.
 
 ## Documents carry no version in their names

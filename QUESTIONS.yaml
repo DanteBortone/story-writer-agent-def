@@ -116,3 +116,26 @@ questions:
     every agent of every domain reads are not bound into a story agent, because they
     name channels and tools these agents do not yet have, so a story agent reads four
     layers rather than five.
+
+- id: SW6
+  question: Does a story need a registry of who may read and change what?
+  state: decided
+  decision: >-
+    No. The layout is the permission: an agent writes the folder that carries its name
+    and reads every other agent's `output/`, and the container it runs in gives it
+    exactly that. The story's `agent_registry.yaml` is retired, and the round reads the
+    folders.
+  decided_by: the user
+  date: '2026-11-07'
+  note: >-
+    What prompted it: the user asked what the registry was still for, then said that
+    every agent edits what is in its own output folder, so no file needs to track it.
+    What it had held had already moved: the duties into each type's rules, the loading
+    policy into the domain's rules, the version numbering out of existence with the
+    version suffixes. What was left was which folder an agent works in and what it may
+    change, which the layout states and the binds enforce. Consequences: `STO-A01` to
+    `STO-A05` state the layout rather than pointing at a table; the round recognises a
+    story by its `manuscript/` folder and an agent by a folder holding `output/`, and
+    stops where the domain has no type of that folder's name, which is what a misspelled
+    folder looks like; nothing in a round parses YAML, so a laptop needs no package
+    installed; the retired file stays in the story's history.

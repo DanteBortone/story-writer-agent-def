@@ -3,9 +3,9 @@
 
     python3 shared_resources/run_round.py <story folder> [--print] [--only NAME]
 
-**On your Mac:** on the host, from this repository. It starts one container per auditor
-named in the story's `agent_registry.yaml`, all five at once, waits for them, and then
-merges their notes into `findings_register.md` at the top of the story.
+**On your Mac:** on the host, from this repository. It starts one container per agent
+folder in the story, all of them at once, waits for them, and then merges their audits
+into `findings_register.md` at the top of the story.
 
 Each container gets only what that auditor may see: this repository's shared rules and
 its own type's rules read-only, the manuscript read-only at the commit the round starts
@@ -16,10 +16,13 @@ decides what is bound, not what may be written inside it.
 `--print` writes no container: it prints the command for each auditor, which is how the
 binds are read before anything runs. `--only NAME` runs one auditor.
 
-The sign-in token is read from the path `system/config.yaml` names as `story.token`, a
-file no container binds, and passed in the environment as CLAUDE_CODE_OAUTH_TOKEN. With
-no token the script stops and says so, because five containers would each stop at a
-sign-in prompt no one is watching.
+The sign-in token is read from `system/story_token`, or from the file STORY_TOKEN names,
+and passed in the environment as CLAUDE_CODE_OAUTH_TOKEN. The file is bound into no
+container. With no token the script stops and says so, because five containers would each
+stop at a sign-in prompt no one is watching.
+
+Nothing here needs a package the laptop has not got: the layout says which agents there
+are, which folder each writes and which it reads, so there is no file to parse.
 """
 import argparse
 import os
@@ -27,11 +30,6 @@ import pathlib
 import shlex
 import subprocess
 import sys
-
-try:
-    import yaml
-except ModuleNotFoundError:          # a Mac's own Python carries no PyYAML
-    yaml = None
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import merge_audits  # noqa: E402
@@ -54,61 +52,25 @@ def fail(message):
 
 def token_path(root):
     """Where the sign-in token is kept, which is the machine's business and not this
-    repository's. STORY_TOKEN names the file, or `system/story_token` is it, or, where
-    this machine's Python has PyYAML, `system/config.yaml` names it as story.token. The
-    file itself is bound into no container: only what it holds is passed in."""
+    repository's: STORY_TOKEN names the file, or `system/story_token` is it. Only what
+    the file holds is passed to a container; the file itself is bound nowhere."""
     named = os.environ.get("STORY_TOKEN")
-    if named:
-        return pathlib.Path(named)
-    beside = root / "system" / "story_token"
-    if beside.is_file():
-        return beside
-    settings = root / "system" / "config.yaml"
-    if yaml and settings.is_file():
-        doc = yaml.safe_load(settings.read_text()) or {}
-        named = (doc.get("story") or {}).get("token")
-        if named:
-            return pathlib.Path(named)
-    return beside
-
-
-def from_registry(story):
-    """The auditors the story's registry names, by the folder each works in: the folder
-    is read from the document the entry may change, `story_sources/<folder>/<document>`,
-    because the entry's key names the role and the folder names the place."""
-    doc = yaml.safe_load((story / "agent_registry.yaml").read_text())
-    found = {}
-    for entry in (doc.get("agents") or {}).values():
-        for path in entry.get("can_modify") or []:
-            parts = str(path).split("/")
-            if parts[0] == "story_sources" and len(parts) >= 3:
-                found[parts[1]] = entry
-    return found
-
-
-def from_folders(story):
-    """The same list read from the story itself: a folder that holds `output/` is an
-    agent's. It is what runs where this machine's Python has no PyYAML, and it can
-    include a folder the registry has not got, which the caller is told about."""
-    return {d.name: {} for d in sorted(story.iterdir()) if (d / "output").is_dir()}
+    return pathlib.Path(named) if named else root / "system" / "story_token"
 
 
 def auditors(story):
-    on_disk = from_folders(story)
-    if not yaml:
-        print("note: this Python has no PyYAML, so the auditors are read from the "
-              "story's folders rather than from its registry")
-        found = on_disk
-    else:
-        found = from_registry(story)
-        for name in sorted(set(on_disk) - set(found)):
-            print(f"note: {name}/ holds an output folder and the registry gives it no "
-                  f"document, so it is not run")
+    """The agents of this story, by the name of the folder each one works in. A folder
+    that holds `output/` is an agent's, and the domain has a folder of the same name
+    holding that type's rules: the layout is the whole of it, and no table repeats it.
+    A folder the domain has no type for stops the round rather than running with no
+    rules, which is what a misspelled folder name looks like."""
+    found = [d.name for d in sorted(story.iterdir()) if (d / "output").is_dir()]
     if not found:
-        fail(f"{story} has no agent that maintains a source document")
+        fail(f"{story} has no agent folder: one folder per agent, each with an output/")
     for name in found:
-        if name not in on_disk:
-            fail(f"{story}/{name}/output is missing, and an agent's document belongs in it")
+        if not (HERE / name / "rules" / "AGENT_TYPE_RULES.md").is_file():
+            fail(f"{story}/{name}/ is an agent folder and {HERE.name}/{name}/ is not a "
+                 f"type, so that agent would start with no rules")
     return found
 
 
@@ -117,7 +79,6 @@ def binds(story, name):
     folder = story / name
     rows = [(HERE / "shared_resources", f"{WORKDIR}/shared_resources", "ro"),
             (HERE / name / "rules", f"{WORKDIR}/rules", "ro"),
-            (story / "agent_registry.yaml", f"{WORKDIR}/agent_registry.yaml", "ro"),
             (story / "PROJECT_RULES.md", f"{WORKDIR}/PROJECT_RULES.md", "ro"),
             (story / "manuscript", f"{WORKDIR}/manuscript", "ro"),
             (folder, f"{WORKDIR}/{name}", "rw")]
@@ -168,7 +129,7 @@ def command(story, name, token, image, write_markers=True):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("story", help="the story's folder, which holds agent_registry.yaml")
+    ap.add_argument("story", help="the story's folder, which holds manuscript/")
     ap.add_argument("--print", dest="show", action="store_true",
                     help="print each container's command and start nothing")
     ap.add_argument("--only", help="run the one auditor of this name")
@@ -178,10 +139,10 @@ def main(argv=None):
     a = ap.parse_args(argv)
 
     story = pathlib.Path(a.story).resolve()
-    if not (story / "agent_registry.yaml").is_file():
-        fail(f"{story} holds no agent_registry.yaml, so it is not a story folder")
+    if not (story / "manuscript").is_dir():
+        fail(f"{story} holds no manuscript/, so it is not a story folder")
     root = story.parent.parent
-    names = sorted(auditors(story))
+    names = auditors(story)
     if a.only:
         if a.only not in names:
             fail(f"{a.only} is not one of {', '.join(names)}")
