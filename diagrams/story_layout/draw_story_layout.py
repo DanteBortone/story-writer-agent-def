@@ -34,28 +34,36 @@ ROWS = [
     (0, "~/Documents/Personal/agent_work/", MACHINE, "the layout root"),
     (1, "meta-agent/", META, "this agent, and the general rules every agent reads"),
     (1, "story-writer-agent-def/", DEF, "how each agent works, whatever the story"),
-    (2, "instructions/general_prompt.md", DEF, "the rules every story agent reads"),
-    (2, "roles/", DEF, "one prompt per role, eight of them"),
-    (3, "world_rules_auditor_prompt.md", DEF, ""),
-    (3, "style_auditor_prompt.md", DEF, "and the six others"),
-    (2, "procedures/audit_workflow_v2.md", DEF, "what a round does, step by step"),
-    (2, "procedures/reader_knowledge_procedure.md", DEF, "how reader knowledge is audited"),
-    (2, "templates/findings_register_template.md", DEF, "the shape of a merged note list"),
-    (2, "style/general_style_v1.md", DEF, "kept for every story: the style auditor writes it"),
+    (2, "rules/", DEF, "what holds for every story agent"),
+    (3, "ALL_AGENT_RULES.md", DEF, "reading, versioning, routing, permission"),
+    (3, "audit_workflow.md", DEF, "what a round does, step by step"),
+    (3, "findings_register_template.md", DEF, "the shape of the merged note list"),
+    (2, "world_rules/rules/AGENT_TYPE_RULES.md", DEF, "one folder per agent type, seven of them"),
+    (2, "plot_themes_characters/rules/", DEF, ""),
+    (2, "story_sequence/rules/", DEF, ""),
+    (2, "reader_mind_map/", DEF, ""),
+    (3, "rules/AGENT_TYPE_RULES.md", DEF, ""),
+    (3, "reader_knowledge_procedure.md", DEF, "how reader knowledge is audited"),
+    (2, "style/", DEF, ""),
+    (3, "rules/AGENT_TYPE_RULES.md", DEF, ""),
+    (3, "general_style.md", DEF, "kept for every story: the style auditor writes it"),
+    (2, "writer/rules/AGENT_TYPE_RULES.md", DEF, "what you paste to the writer"),
+    (2, "meta/rules/AGENT_TYPE_RULES.md", DEF, "this agent, when it works on the domain"),
     (2, "run_round.py", DEF, "starts the five auditors, merges their notes"),
     (2, "diagrams/story_layout/", DEF, "this page"),
+    (2, "QUESTIONS.yaml", DEF, "the domain's decisions, with what prompted each"),
     (1, "stories/", PLAIN, "one repository per story under it"),
     (2, "known/", STORY, "this story, and its own Git history"),
     (3, "agent_registry.yaml", STORY, "each agent's permissions: yours, already written"),
-    (3, "manuscript/known_v9.md", STORY, "frozen at the start of a round"),
+    (3, "manuscript/known.md", STORY, "one file: Git holds every version of it"),
     (3, "findings_register.md", MACHINE, "this round's merged notes, overwritten by the next"),
     (3, "world_rules/", STORY, "one folder per auditor, five of them"),
-    (4, "CLAUDE.md", STORY, "this auditor's own rules"),
-    (4, "output/world_rules_v2.md", STORY, "the source it audits against, and writes"),
+    (4, "CLAUDE.md", STORY, "what this auditor does in this story"),
+    (4, "output/world_rules.md", STORY, "the source it audits against, and writes"),
     (4, "output/notes.md", MACHINE, "what it found this round, with paragraph codes"),
     (4, "comms/inbox/", MACHINE, "a one-time instruction you leave it"),
     (4, "scratch/", MACHINE, "deletable, and Git ignores it"),
-    (3, "plot_themes_characters/", STORY, "the same five folders inside"),
+    (3, "plot_themes_characters/", STORY, "the same four things inside"),
     (3, "story_sequence/", STORY, ""),
     (3, "reader_mind_map/", STORY, "its source document is still the blank template"),
     (3, "style/", STORY, "writes story style here, general style in the domain"),
@@ -69,20 +77,24 @@ ROWS = [
 # are assembled into one set of folders by the binds, which is why the registry's own
 # paths need no root in front of them.
 CONTAINER = [
-    ("/work/instructions/, roles/, procedures/, templates/", "read-only", DEF),
-    ("/work/style/general_style_v1.md", "read-write for the style auditor alone", DEF),
+    ("/work/rules/", "read-only: what holds for every story agent", DEF),
+    ("/work/rules/AGENT_TYPE_RULES.md", "read-only: its own type's, bound from its folder", DEF),
+    ("/work/style/general_style.md", "read-write for the style auditor alone", DEF),
     ("/work/agent_registry.yaml", "read-only", STORY),
-    ("/work/manuscript/known_v9.md", "read-only: frozen for the round", STORY),
+    ("/work/manuscript/known.md", "read-only: the commit the round was started from", STORY),
     ("/work/story_sources/<other four>/", "read-only: the other auditors' sources", STORY),
     ("/work/story_sources/<its own>/", "read-write: the one source it maintains", STORY),
     ("/work/<its own folder>/", "read-write: its notes, its scratch, its inbox", STORY),
     ("/claude_home", "read-write: its own sign-in and transcripts", MACHINE),
 ]
 
-W, H = 612, 832
+W = 612
 LEFT, TOP, LINE = 28, 64, 15.2
 INDENT = 13
 NOTE_X = 332
+# The page is as tall as its three sections make it, so a row added above never pushes
+# the last colour off the bottom, which it did twice while this page was being drawn.
+H = int(TOP + LINE * (len(ROWS) + len(CONTAINER)) + 14 * len(COLOUR) + 94)
 
 
 def esc(s):

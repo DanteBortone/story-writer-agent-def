@@ -50,3 +50,44 @@ questions:
     ignore list covers `notes.md` and `findings_register.md`; an auditor confirming that
     its notes were acted on does so inside the round, while that round's notes are still
     on disk, because the next round overwrites them.
+
+- id: SW3
+  question: How is a document's version recorded?
+  state: decided
+  decision: >-
+    By Git, not by the file's name. Every file keeps one name, `known.md`,
+    `world_rules.md`, `style.md`, and the history of it is the repository's. No `_vN`
+    suffix is written anywhere.
+  decided_by: the user
+  date: '2026-11-07'
+  note: >-
+    What prompted it: the user said the version numbers on the ends of file names are
+    not needed. The files arrived carrying them (`known_v9.md`, `world_rules_v2.md`,
+    `style_v3.md`) and the user's own general prompt had two rules for reading the
+    highest number and writing the next. Consequences: those two rules are rewritten in
+    `rules/ALL_AGENT_RULES.md` to say that a document is edited in place and committed,
+    and that the frozen baseline of a round is the commit it was started from; the five
+    `story_sources/<name>_v*.md` patterns in the story's `agent_registry.yaml` lose
+    their suffix as well as gaining the auditor's folder (`SW1`); nothing names a
+    version in a file name, so an agent can no longer publish a second copy of a
+    document beside the first.
+
+- id: SW4
+  question: How is the domain's own repository laid out?
+  state: decided
+  decision: >-
+    One folder per agent type, each with its own `rules/AGENT_TYPE_RULES.md`, and one
+    `rules/` folder at the top for what holds for every story agent. Seven type folders:
+    the five auditors, the writer and the meta role.
+  decided_by: the user
+  date: '2026-11-07'
+  note: >-
+    What prompted it: the first layout had `instructions/`, `roles/`, `procedures/` and
+    `templates/`, which split one agent type's material across four folders, and the
+    user asked for a folder per type and a rules folder. It is also the shape the
+    analysis domain already has, so a session that has read one reads the other.
+    Consequences: each type's prompt becomes that type's `AGENT_TYPE_RULES.md`; the
+    reader knowledge procedure sits in `reader_mind_map/` and the general style file in
+    `style/`, each beside the rules of the agent that owns it; the story's
+    `agent_registry.yaml` paths for `roles/`, `procedures/`, `instructions/` and
+    `templates/` are rewritten to match.
