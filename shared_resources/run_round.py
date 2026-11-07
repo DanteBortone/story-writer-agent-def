@@ -35,10 +35,14 @@ import merge_audits  # noqa: E402
 
 HERE = pathlib.Path(__file__).resolve().parents[1]     # the domain repository
 WORKDIR = "/work"
-PROMPT = ("Audit the manuscript against the document you maintain, following your rules "
-          "and shared_resources/audit_workflow.md, and write what you find into "
-          "output/<your folder's name>_audit.md in your own folder, in the table the "
-          "workflow gives. Write nothing else.")
+# What an auditor may call. `dontAsk` denies a call this list does not cover rather
+# than asking, and nobody is watching to answer: an auditor that cannot write is an
+# auditor that reports nothing.
+TOOLS = "Read,Write,Edit,Glob,Grep,LS,TodoWrite"
+PROMPT = ("Audit the manuscript at ../manuscript/ against the document you maintain, "
+          "following your own rules and ../shared_resources/audit_workflow.md, and "
+          "write what you find into output/{name}_audit.md in the table that "
+          "workflow gives. Change nothing else, and commit nothing.")
 
 
 def fail(message):
@@ -100,8 +104,11 @@ def command(story, name, token, image):
         cmd += ["-v", f"{src}:{dst}:{mode}"]
     cmd += ["--env", f"CLAUDE_CODE_OAUTH_TOKEN={token}",
             "--env", f"AGENT_WORKDIR={WORKDIR}/{name}",
-            "-w", WORKDIR, image,
-            "-p", PROMPT, "--permission-mode", "dontAsk"]
+            # The agent works in its own folder, where its CLAUDE.md is: a session
+            # started a level up reads no rule file at all.
+            "-w", f"{WORKDIR}/{name}", image,
+            "-p", PROMPT.format(name=name), "--permission-mode", "dontAsk",
+            "--allowedTools", TOOLS]
     return cmd
 
 
@@ -113,7 +120,7 @@ def main(argv=None):
     ap.add_argument("--only", help="run the one auditor of this name")
     # The same image the Meta-Agent's own launcher starts, which AGENT_IMAGE names on
     # a machine that has moved off the default tag.
-    ap.add_argument("--image", default=os.environ.get("AGENT_IMAGE", "agent_base:latest"))
+    ap.add_argument("--image", default=os.environ.get("AGENT_IMAGE", "agent_base:0.1.21"))
     a = ap.parse_args(argv)
 
     story = pathlib.Path(a.story).resolve()
