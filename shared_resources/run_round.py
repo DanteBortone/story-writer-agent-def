@@ -124,14 +124,34 @@ def binds(story, name):
     for other in sorted(d.name for d in story.iterdir() if (d / "output").is_dir()):
         mode = "rw" if other == name else "ro"
         rows.append((story / other / "output", f"{WORKDIR}/story_sources/{other}", mode))
-    extra = HERE / name
-    for carried in sorted(p for p in extra.glob("*.md")):
-        rows.append((carried, f"{WORKDIR}/{carried.name}", "rw" if name == "style" else "ro"))
+    # What this type carries for every story, beside its rules: a procedure it follows,
+    # read-only, and the one document it keeps across stories, which it writes. Both are
+    # folders rather than files, because the guard marks a writable bind by the file it
+    # finds inside it and a bind of one file has no inside.
+    for carried in sorted(d for d in (HERE / name).iterdir()
+                          if d.is_dir() and d.name != "rules"):
+        mode = "rw" if carried.name == "general" else "ro"
+        rows.append((carried, f"{WORKDIR}/{carried.name}", mode))
+    for carried in sorted((HERE / name).glob("*.md")):
+        rows.append((carried, f"{WORKDIR}/{carried.name}", "ro"))
     return rows
 
 
-def command(story, name, token, image):
+def mark(rows):
+    """The image's guard refuses to start when a folder bound read-write holds no
+    `.allow_agent_work`: it is how a container is told that the folder is the agent's to
+    write, and the Meta-Agent's own launcher writes it the same way."""
+    for src, _, mode in rows:
+        if mode == "rw" and src.is_dir():
+            marker = src / ".allow_agent_work"
+            if not marker.exists():
+                marker.touch()
+
+
+def command(story, name, token, image, write_markers=True):
     rows = binds(story, name)
+    if write_markers:
+        mark(rows)
     cmd = ["docker", "run", "--rm", "-i",
            "-v", f"{story.parent.parent}/system/homes/{name}:/claude_home:rw"]
     for src, dst, mode in rows:
@@ -178,7 +198,8 @@ def main(argv=None):
 
     started = {}
     for name in names:
-        cmd = command(story, name, token or "${CLAUDE_CODE_OAUTH_TOKEN}", a.image)
+        cmd = command(story, name, token or "${CLAUDE_CODE_OAUTH_TOKEN}", a.image,
+                      write_markers=not a.show)
         if a.show:
             print(f"\n# {name}\n" + " \\\n  ".join(shlex.quote(c) for c in cmd))
             continue

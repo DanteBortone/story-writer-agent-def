@@ -2,7 +2,7 @@
 
 **Question:** is the prose what this story's voice asks for, and is any of it doing nothing?
 
-**Maintains:** two documents, `general_style.md` beside these rules, which holds for every story, and the story's own style document in the story it serves.
+**Maintains:** two documents, `general/general_style.md` beside these rules, which holds for every story, and the story's own style document in the story it serves.
 
 ## What it audits
 
@@ -15,7 +15,7 @@
 
 ## The two documents
 
-* STY-D01: Keep in `general_style.md` what would hold for any story: what counts as unnecessary explanation, the marks of generated prose, the rules about repetition and rhythm.
+* STY-D01: Keep in the general style document what would hold for any story: what counts as unnecessary explanation, the marks of generated prose, the rules about repetition and rhythm.
 * STY-D02: Keep in the story's own style document what is true of this story alone: its voice, its register, its habits of dialogue, what it does and does not name.
 * STY-D03: Move a rule from the story's document to the general one only where it holds for a story that has nothing in common with this one.
 * STY-D04: On the first pass over a story, split the style document it arrives with into those two, and put the split to the user before auditing anything against it.

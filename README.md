@@ -15,7 +15,7 @@ shared_resources/     what every agent of this domain reads or runs
   diagrams/story_layout/  the folders, drawn
 <type>/rules/AGENT_TYPE_RULES.md  one folder per agent type, seven of them
 reader_mind_map/reader_knowledge_procedure.md   the five passes that auditor makes
-style/general_style.md                          the style that holds for every story
+style/general/general_style.md                  the style that holds for every story
 QUESTIONS.yaml        this domain's decisions, each with what prompted it
 ```
 
