@@ -1,0 +1,52 @@
+# The story writing domain's questions and their decisions.
+#
+# One record per decision, in the shape the Meta-Agent's own file uses: the question with
+# its decision filled in, who decided it, the date, and what prompted it with the
+# consequences. A question whose decision is empty is open. A decided record is never
+# rewritten; a reversal is a new record whose `replaces` names the one it supersedes.
+#
+# The decisions about the general machinery every domain reads stay in the Meta-Agent's
+# own QUESTIONS.yaml, and the five written there before this file existed stay there:
+# who settles conflicting notes (MQ119), who edits a document (MQ120), where the
+# definitions and the story live (MQ121, MQ122), and committing without prior approval
+# (MQ123).
+
+questions:
+- id: SW1
+  question: Where does the document an auditor maintains live?
+  state: decided
+  decision: >-
+    In the output folder of the auditor that maintains it, as
+    `known/<auditor>/output/<name>_vN.md`. Each auditor's container assembles the five
+    under `story_sources/<auditor>/`, so one auditor sees its own read-write and the
+    other four read-only.
+  decided_by: the user
+  date: '2026-11-07'
+  note: >-
+    What prompted it: the first layout put all five documents in one `story_sources/`
+    folder at the top of the story, and the user asked for each to sit with the auditor
+    that controls it. Consequences: the five paths in the story's `agent_registry.yaml`
+    that read `story_sources/world_rules_v*.md` become
+    `story_sources/world_rules/world_rules_v*.md`, and nothing else in that file
+    changes; the general style file, which is kept for every story, lives in this
+    repository rather than in the story, and the style auditor is the only agent that
+    may write it.
+
+- id: SW2
+  question: What does a round leave behind?
+  state: decided
+  decision: >-
+    Its changes, not its paperwork. The notes an auditor writes
+    (`<auditor>/output/notes.md`) and the merged list at the top of the story
+    (`findings_register.md`) are the current round's working files, overwritten by the
+    next round and untracked. What is kept is the manuscript's new version and each
+    auditor's commit to the document it maintains.
+  decided_by: the user
+  date: '2026-11-07'
+  note: >-
+    What prompted it: the layout page numbered the notes and the register by round, and
+    the user said the round information is not worth keeping and the changes are.
+    Consequences: no `rounds/` folder and no round number in a file name; the story's
+    ignore list covers `notes.md` and `findings_register.md`; an auditor confirming that
+    its notes were acted on does so inside the round, while that round's notes are still
+    on disk, because the next round overwrites them.
