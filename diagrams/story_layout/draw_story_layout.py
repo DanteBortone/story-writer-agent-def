@@ -34,10 +34,11 @@ ROWS = [
     (0, "~/Documents/Personal/agent_work/", MACHINE, "the layout root"),
     (1, "meta-agent/", META, "this agent, and the general rules every agent reads"),
     (1, "story-writer-agent-def/", DEF, "how each agent works, whatever the story"),
-    (2, "rules/", DEF, "what holds for every story agent"),
-    (3, "ALL_AGENT_RULES.md", DEF, "reading, versioning, routing, permission"),
+    (2, "shared_resources/", DEF, "what every agent of this domain reads or runs"),
+    (3, "DOMAIN_RULES.md", DEF, "reading, editing, routing, permission"),
     (3, "audit_workflow.md", DEF, "what a round does, step by step"),
     (3, "findings_register_template.md", DEF, "the shape of the merged note list"),
+    (3, "run_round.py", DEF, "starts the five auditors, merges their notes"),
     (2, "world_rules/rules/AGENT_TYPE_RULES.md", DEF, "one folder per agent type, seven of them"),
     (2, "plot_themes_characters/rules/", DEF, ""),
     (2, "story_sequence/rules/", DEF, ""),
@@ -49,7 +50,6 @@ ROWS = [
     (3, "general_style.md", DEF, "kept for every story: the style auditor writes it"),
     (2, "writer/rules/AGENT_TYPE_RULES.md", DEF, "what you paste to the writer"),
     (2, "meta/rules/AGENT_TYPE_RULES.md", DEF, "this agent, when it works on the domain"),
-    (2, "run_round.py", DEF, "starts the five auditors, merges their notes"),
     (2, "diagrams/story_layout/", DEF, "this page"),
     (2, "QUESTIONS.yaml", DEF, "the domain's decisions, with what prompted each"),
     (1, "stories/", PLAIN, "one repository per story under it"),
@@ -77,7 +77,7 @@ ROWS = [
 # are assembled into one set of folders by the binds, which is why the registry's own
 # paths need no root in front of them.
 CONTAINER = [
-    ("/work/rules/", "read-only: what holds for every story agent", DEF),
+    ("/work/shared_resources/", "read-only: what holds for every story agent", DEF),
     ("/work/rules/AGENT_TYPE_RULES.md", "read-only: its own type's, bound from its folder", DEF),
     ("/work/style/general_style.md", "read-write for the style auditor alone", DEF),
     ("/work/agent_registry.yaml", "read-only", STORY),
