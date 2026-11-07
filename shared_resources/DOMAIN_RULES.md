@@ -8,7 +8,8 @@ The second of the three rule tiers. Above it are the general rules every agent o
 * STO-A02: Where your type's rules or your own `CLAUDE.md` disagrees with that entry, follow the entry and report the disagreement.
 * STO-A03: Read the files your entry names and no others. Reading a file is never permission to change it.
 * STO-A04: Change only what your entry's `can_modify` names. Where the work needs a change elsewhere, write the finding and name the agent that owns the file.
-* STO-A05: Maintain exactly one governing document, the one your entry names, and audit the manuscript against it.
+* STO-A05: Maintain the governing document your entry names, and no other, and audit the manuscript against it. The style auditor maintains two, one of them in the domain's own repository.
+* STO-A06: Never change a document you maintain in order to make a finding go away. Where the manuscript is right and the document is wrong, write the finding first, then change the document in a commit of its own whose message says what in the manuscript changed it.
 
 ## Documents carry no version in their names
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The folders a story writing domain has on a Mac, and who may write each one.
 
-    python3 diagrams/story_layout/draw_story_layout.py [-o OUT.pdf]
+    python3 shared_resources/diagrams/story_layout/draw_story_layout.py [-o OUT.pdf]
 
 This is a design document, not a measurement: it draws the layout as decided, so that
 the layout can be read and argued with before any of it is created. The page that
@@ -50,7 +50,7 @@ ROWS = [
     (3, "general_style.md", DEF, "kept for every story: the style auditor writes it"),
     (2, "writer/rules/AGENT_TYPE_RULES.md", DEF, "what you paste to the writer"),
     (2, "meta/rules/AGENT_TYPE_RULES.md", DEF, "this agent, when it works on the domain"),
-    (2, "diagrams/story_layout/", DEF, "this page"),
+    (3, "diagrams/story_layout/", DEF, "this page"),
     (2, "QUESTIONS.yaml", DEF, "the domain's decisions, with what prompted each"),
     (1, "stories/", PLAIN, "one repository per story under it"),
     (2, "known/", STORY, "this story, and its own Git history"),

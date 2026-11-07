@@ -91,3 +91,28 @@ questions:
     `style/`, each beside the rules of the agent that owns it; the story's
     `agent_registry.yaml` paths for `roles/`, `procedures/`, `instructions/` and
     `templates/` are rewritten to match.
+
+- id: SW5
+  question: Which rule layer does a story agent read, and which layer holds what?
+  state: decided
+  decision: >-
+    Four files, the more general first: the domain's `shared_resources/DOMAIN_RULES.md`,
+    the type's `rules/AGENT_TYPE_RULES.md`, the story's `PROJECT_RULES.md`, and the
+    agent's own `THIS_AGENTS_RULES.md`, which that agent writes for itself. The agent's
+    `CLAUDE.md` imports those four and holds nothing of its own. What is true of the
+    story rather than of an agent belongs in the governing documents, not in any rule
+    file.
+  decided_by: the user
+  date: '2026-11-07'
+  note: >-
+    What prompted it: the user asked that each rule sit at the level where it stays true,
+    with what is particular to this story in the documents, what is particular to an
+    agent in its own rules, and what holds for every agent of a type in the type's.
+    Consequences: each auditor's `CLAUDE.md` became imports alone; the five copies of
+    the rule against changing your own document to retire a finding are one rule in the
+    domain tier (`STO-A06`), and two copies of the shape of a finding went, the domain
+    tier and the round's workflow holding it; the story gained `PROJECT_RULES.md` and
+    each agent an empty `THIS_AGENTS_RULES.md`. What is not settled: the general rules
+    every agent of every domain reads are not bound into a story agent, because they
+    name channels and tools these agents do not yet have, so a story agent reads four
+    layers rather than five.

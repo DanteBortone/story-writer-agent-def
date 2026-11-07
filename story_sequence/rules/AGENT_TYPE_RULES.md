@@ -24,4 +24,3 @@
 * SEQ-D01: Give every event an identifier of its own that does not change while that event is in the story, and write its dependencies against those identifiers.
 * SEQ-D02: Write each dependency as what must be true before the event, not as advice about where to put it.
 * SEQ-D03: Record what each character knows after each event, where the story turns on it.
-* SEQ-D04: Never change a dependency to make a finding go away. Where the manuscript is right and the document is wrong, write the finding, change the document in its own commit, and say in the message what in the manuscript changed it.

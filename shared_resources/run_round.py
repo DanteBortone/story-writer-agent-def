@@ -76,6 +76,7 @@ def binds(story, name):
     rows = [(HERE / "shared_resources", f"{WORKDIR}/shared_resources", "ro"),
             (HERE / name / "rules", f"{WORKDIR}/rules", "ro"),
             (story / "agent_registry.yaml", f"{WORKDIR}/agent_registry.yaml", "ro"),
+            (story / "PROJECT_RULES.md", f"{WORKDIR}/PROJECT_RULES.md", "ro"),
             (story / "manuscript", f"{WORKDIR}/manuscript", "ro"),
             (folder, f"{WORKDIR}/{name}", "rw")]
     for other in sorted(d.name for d in story.iterdir() if (d / "output").is_dir()):

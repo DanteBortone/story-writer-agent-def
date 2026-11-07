@@ -25,4 +25,3 @@
 * RDR-D01: Write what the reader should know, suspect and not yet know, against the points of the story where that changes.
 * RDR-D02: Write each entry so that it can be checked against a passage, with an identifier of its own that does not change while it exists.
 * RDR-D03: Where the document is still the blank template, say so in every set of notes and audit nothing against it: an audit against an empty document reports no finding and means nothing.
-* RDR-D04: Never change an entry to make a finding go away. Where the manuscript is right and the document is wrong, write the finding, change the document in its own commit, and say in the message what in the manuscript changed it.

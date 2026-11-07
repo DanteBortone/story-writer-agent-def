@@ -5,7 +5,7 @@ What the folders of a story writing domain look like on a Mac, and who may write
 **In an agent session:** from the top of this repository. It writes `STORY_LAYOUT.pdf` and `STORY_LAYOUT.svg` beside this file, neither of which Git tracks, and prints how many paths and binds it drew.
 
 ```bash
-python3 diagrams/story_layout/draw_story_layout.py
+python3 shared_resources/diagrams/story_layout/draw_story_layout.py
 ```
 
 The three sections of the page are the folders beneath the layout root, the one set of folders an auditor sees inside its container with the mode of each bind, and the colour of each repository.

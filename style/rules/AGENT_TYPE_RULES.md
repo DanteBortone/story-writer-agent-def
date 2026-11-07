@@ -19,4 +19,3 @@
 * STY-D02: Keep in the story's own style document what is true of this story alone: its voice, its register, its habits of dialogue, what it does and does not name.
 * STY-D03: Move a rule from the story's document to the general one only where it holds for a story that has nothing in common with this one.
 * STY-D04: On the first pass over a story, split the style document it arrives with into those two, and put the split to the user before auditing anything against it.
-* STY-D05: Never change either document to make a finding go away. Where the manuscript is right and a rule is wrong, write the finding, change the rule in its own commit, and say in the message what in the manuscript changed it.
