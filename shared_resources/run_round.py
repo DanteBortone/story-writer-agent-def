@@ -22,6 +22,7 @@ no token the script stops and says so, because five containers would each stop a
 sign-in prompt no one is watching.
 """
 import argparse
+import os
 import pathlib
 import shlex
 import subprocess
@@ -105,7 +106,9 @@ def main(argv=None):
     ap.add_argument("--print", dest="show", action="store_true",
                     help="print each container's command and start nothing")
     ap.add_argument("--only", help="run the one auditor of this name")
-    ap.add_argument("--image", default="agent_base:latest")
+    # The same image the Meta-Agent's own launcher starts, which AGENT_IMAGE names on
+    # a machine that has moved off the default tag.
+    ap.add_argument("--image", default=os.environ.get("AGENT_IMAGE", "agent_base:latest"))
     a = ap.parse_args(argv)
 
     story = pathlib.Path(a.story).resolve()
