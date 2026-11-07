@@ -40,6 +40,7 @@ ROWS = [
     (3, "findings_register_template.md", DEF, "the shape of the merged note list"),
     (3, "run_round.py", DEF, "starts the five auditors and waits for them"),
     (3, "merge_audits.py", DEF, "collects their audits into the register"),
+    (3, "check_manuscript.py", DEF, "checks what the writer returns before it is kept"),
     (3, "diagrams/story_layout/", DEF, "this page"),
     (2, "world_rules/rules/AGENT_TYPE_RULES.md", DEF, "one folder per agent type, seven of them"),
     (2, "plot_themes_characters/rules/", DEF, ""),

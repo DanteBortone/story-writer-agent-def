@@ -18,21 +18,21 @@ failed = 0
 
 AUDITS = {
     "world_rules": [
-        ("P-004", "the door held", "WR-07", "A sealed door cannot be opened from inside.",
+        ("C01-P004", "the door held", "WR-07", "A sealed door cannot be opened from inside.",
          "Let the lock fail instead.", "blocking"),
-        ("P-031", "she breathed the air", "WR-02", "The air outside is unbreathable here.",
-         "Give her the mask she had in P-012.", "blocking"),
+        ("C02-P031", "she breathed the air", "WR-02", "The air outside is unbreathable here.",
+         "Give her the mask she had in C01-P012.", "blocking"),
     ],
     "plot_themes_characters": [
-        ("P-004", "he shrugged", "PT-11", "He has every reason to object and does not.",
+        ("C01-P004", "he shrugged", "PT-11", "He has every reason to object and does not.",
          "Let him object and be overruled.", "ordinary"),
     ],
     "story_sequence": [
-        ("P-018", "as she had been told", "SQ-05", "Nobody has told her yet.",
+        ("C01-P018", "as she had been told", "SQ-05", "Nobody has told her yet.",
          "Move the telling before this.", "blocking"),
     ],
     "style": [
-        ("P-002", "it was, in a sense, a kind of ending", "ST-03",
+        ("C01-P002", "it was, in a sense, a kind of ending", "ST-03",
          "Three hedges in one clause.", "Cut to 'it was an ending'.", "ordinary"),
     ],
     "reader_mind_map": [],      # this one wrote nothing: it has only a blank template
@@ -71,17 +71,19 @@ def main():
         rows = [l for l in text.splitlines() if l.startswith("| F-")]
 
         expect(len(rows) == 5, f"every finding reaches the register: {len(rows)} of 5")
-        expect(rows[0].split("|")[3].strip() == "P-002",
+        expect(rows[0].split("|")[3].strip() == "C01-P002",
                "the findings are ordered by where the passage falls, not by auditor")
+        expect([r.split("|")[3].strip() for r in rows][-1] == "C02-P031",
+               "a later chapter sorts after an earlier one, number by number")
         expect([r.split("|")[1].strip() for r in rows]
                == [f"F-{i:03d}" for i in range(1, 6)],
                "each finding is numbered once, in that order")
 
-        on_four = [r for r in rows if r.split("|")[3].strip() == "P-004"]
+        on_four = [r for r in rows if r.split("|")[3].strip() == "C01-P004"]
         expect(len(on_four) == 2, "both findings on one paragraph are kept, not merged")
         expect(all(r.split("|")[8].strip() for r in on_four),
                "each of them names the other auditor that wrote about that paragraph")
-        alone = [r for r in rows if r.split("|")[3].strip() == "P-018"]
+        alone = [r for r in rows if r.split("|")[3].strip() == "C01-P018"]
         expect(not alone[0].split("|")[8].strip(),
                "a paragraph only one auditor wrote about is not marked")
 

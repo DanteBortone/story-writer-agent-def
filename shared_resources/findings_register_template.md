@@ -4,7 +4,7 @@ One round's audits, merged into one table for the user to rule on and the writer
 
 | Finding | Auditor | Paragraph | Quote | Requirement | What is wrong, and the change proposed | Weight | Also on this paragraph | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| F-001 | world_rules | P-004 | "the door held" | WR-07 | A sealed door cannot be opened from inside. Proposed: let the lock fail instead. | blocking | plot_themes_characters | PROPOSED |
+| F-001 | world_rules | C01-P004 | "the door held" | WR-07 | A sealed door cannot be opened from inside. Proposed: let the lock fail instead. | blocking | plot_themes_characters | PROPOSED |
 
 The rows are ordered by where the passage falls in the manuscript, so two auditors writing about one paragraph sit next to each other. The column before the status names the other auditors that wrote about that same paragraph: the merge marks the overlap, not the conflict, because whether two changes can both be made is a reading of what they ask for.
 

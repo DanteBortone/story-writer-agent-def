@@ -27,7 +27,7 @@ COLUMNS = ["paragraph", "quote", "requirement", "wrong", "proposed", "weight"]
 HEADER = ("| Finding | Auditor | Paragraph | Quote | Requirement | "
           "What is wrong, and the change proposed | Weight | Also on this paragraph | Status |")
 RULE = "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"
-NUMBER = re.compile(r"(\d+)")
+NUMBERS = re.compile(r"\d+")
 
 
 def rows_of(text):
@@ -72,11 +72,12 @@ def findings(story):
 
 
 def in_order(finding):
-    """By where the passage falls in the manuscript, which is the number in its paragraph
-    code, and by the auditor's name where two findings sit on one paragraph."""
-    digits = NUMBER.search(finding["paragraph"] or "")
-    return (int(digits.group(1)) if digits else 10 ** 9,
-            finding["paragraph"], finding["auditor"])
+    """By where the passage falls in the manuscript. A paragraph code carries one number
+    per level, as `C01-P004` carries the chapter and then the paragraph, so the numbers
+    are compared in order and not as text: `C01-P010` follows `C01-P009`, and a code
+    with no number at all falls to the end rather than to the front."""
+    numbers = tuple(int(n) for n in NUMBERS.findall(finding["paragraph"] or ""))
+    return (not numbers, numbers, finding["paragraph"], finding["auditor"])
 
 
 def register(story, commit, collected, unreadable):
