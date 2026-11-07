@@ -27,7 +27,7 @@ PLAIN = "plain"    # a folder that is no repository
 COLOUR = {DEF: "#1d6f42", STORY: "#7a3e9d", META: "#0b5394",
           MACHINE: "#9a6700", PLAIN: "#444444"}
 LABEL = {DEF: "story-writer-agent-def", STORY: "stories/known",
-         META: "meta-agent", MACHINE: "on disk, in no repository",
+         META: "meta-agent", MACHINE: "on disk, and Git does not track it",
          PLAIN: "a plain folder, no repository of its own"}
 
 ROWS = [
@@ -48,18 +48,18 @@ ROWS = [
     (2, "known/", STORY, "this story, and its own Git history"),
     (3, "agent_registry.yaml", STORY, "each agent's permissions: yours, already written"),
     (3, "manuscript/known_v9.md", STORY, "frozen at the start of a round"),
-    (3, "rounds/round_01/findings_register.md", STORY, "the five auditors' notes, merged"),
+    (3, "findings_register.md", MACHINE, "this round's merged notes, overwritten by the next"),
     (3, "world_rules/", STORY, "one folder per auditor, five of them"),
     (4, "CLAUDE.md", STORY, "this auditor's own rules"),
     (4, "output/world_rules_v2.md", STORY, "the source it audits against, and writes"),
-    (4, "output/notes_round_01.md", STORY, "what it found, with paragraph codes"),
+    (4, "output/notes.md", MACHINE, "what it found this round, with paragraph codes"),
     (4, "comms/inbox/", MACHINE, "a one-time instruction you leave it"),
     (4, "scratch/", MACHINE, "deletable, and Git ignores it"),
     (3, "plot_themes_characters/", STORY, "the same five folders inside"),
     (3, "story_sequence/", STORY, ""),
     (3, "reader_mind_map/", STORY, "its source document is still the blank template"),
     (3, "style/", STORY, "writes story style here, general style in the domain"),
-    (1, "system/", MACHINE, "this machine only, copied to no other"),
+    (1, "system/", MACHINE, "this machine only, in no repository"),
     (2, "config.yaml", MACHINE, "the layout root, the domain, the token's path"),
     (2, "homes/<agent>/", MACHINE, "one sign-in and transcript store per agent"),
     (2, "locks/<agent>.lock", MACHINE, "held while that auditor commits"),
