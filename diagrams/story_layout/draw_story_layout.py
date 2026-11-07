@@ -79,7 +79,7 @@ CONTAINER = [
     ("/claude_home", "read-write: its own sign-in and transcripts", MACHINE),
 ]
 
-W, H = 612, 790
+W, H = 612, 832
 LEFT, TOP, LINE = 28, 64, 15.2
 INDENT = 13
 NOTE_X = 332
