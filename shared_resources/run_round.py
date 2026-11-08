@@ -94,10 +94,28 @@ def auditors(story):
             if (story / name / "output" / f"{name}.md").is_file()]
 
 
+def skills_folder(root):
+    """Where the shared skills live: in the Meta-Agent's repository beside this one,
+    whose clone may be called either `meta-agent` or `meta`. STORY_SKILLS names the
+    folder on a machine that keeps it anywhere else. The domain keeps no copy: one
+    source, read-only to every agent that reads it."""
+    named = os.environ.get("STORY_SKILLS")
+    if named:
+        return pathlib.Path(named)
+    for clone in ("meta-agent", "meta"):
+        folder = (root / clone / "agent_def" / "shared_resources"
+                  / "skills" / "repo" / "core")
+        if folder.is_dir():
+            return folder
+    return None
+
+
 def binds(story, name):
     """Source, destination and mode, in the order the container reads them."""
     folder = story / name
     rows = [(HERE / "shared_resources", f"{WORKDIR}/shared_resources", "ro"),
+            # The two shared skills the domain's rules import, at the path they name.
+            (skills_folder(story.parent.parent), "/skills/core", "ro"),
             (HERE / name / "rules", f"{WORKDIR}/rules", "ro"),
             (story / "PROJECT_RULES.md", f"{WORKDIR}/PROJECT_RULES.md", "ro"),
             (story / "manuscript", f"{WORKDIR}/manuscript", "ro"),
@@ -309,6 +327,13 @@ def main(argv=None):
     # Before any container starts: a round reads the working folder, so what it reads
     # has to be what the history holds. A session the author sits with is told rather
     # than stopped, because they are there to see it.
+    # The domain's rules import two skills by path, so a container started without
+    # them reads an import that reaches nothing and nobody is told.
+    if skills_folder(root) is None:
+        fail(f"the shared skills are not under {root}/meta-agent/ or {root}/meta/, and "
+             f"every agent's rules import them: name the folder in STORY_SKILLS or put "
+             f"the Meta-Agent's clone beside this domain")
+
     if not a.show:
         committed(story, blocking=not (a.talk or a.remote), allow=a.uncommitted)
 

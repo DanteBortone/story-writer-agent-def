@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="612" height="874" viewBox="0 0 612 874"><rect width="612" height="874" fill="#ffffff"/><text x="28" y="30" font-family="Helvetica" font-size="15" font-weight="bold" fill="#111111">The story repository: what Git holds, and whose commit holds it</text><text x="28" y="47" font-family="Helvetica" font-size="9.5" fill="#555555">stories/known, read at 3:01 pm Eastern on 8 November 2026. Colour is the name on the commit that holds the file.</text><text x="28" y="61" font-family="Helvetica" font-size="9.5" fill="#555555">python3 shared_resources/diagrams/story_commits/draw_story_commits.py ../stories/known</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="612" height="847" viewBox="0 0 612 847"><rect width="612" height="847" fill="#ffffff"/><text x="28" y="30" font-family="Helvetica" font-size="15" font-weight="bold" fill="#111111">The story repository: what Git holds, and whose commit holds it</text><text x="28" y="47" font-family="Helvetica" font-size="9.5" fill="#555555">stories/known, read at 3:24 pm Eastern on 8 November 2026. Colour is the name on the commit that holds the file.</text><text x="28" y="61" font-family="Helvetica" font-size="9.5" fill="#555555">python3 shared_resources/diagrams/story_commits/draw_story_commits.py ../stories/known</text>
 <line x1="28" y1="81" x2="584" y2="81" stroke="#cccccc" stroke-width="0.7"/>
-<text x="28" y="95" font-family="Helvetica" font-size="11" font-weight="bold" fill="#111111">Git holds these 28 files</text>
+<text x="28" y="95" font-family="Helvetica" font-size="11" font-weight="bold" fill="#111111">Git holds these 31 files</text>
 <text x="260" y="95" font-family="Helvetica" font-size="8.6" fill="#555555">the name on the last commit, and how many commits that file has</text>
 <text x="28" y="110" font-family="Courier" font-size="8.8" fill="#0b5394">.gitignore</text>
-<text x="334" y="110" font-family="Helvetica" font-size="8.6" fill="#555555">Meta-Agent, 2026-11-07, 3 commit(s)</text>
+<text x="334" y="110" font-family="Helvetica" font-size="8.6" fill="#555555">Meta-Agent, 2026-11-08, 4 commit(s)</text>
 <text x="28" y="123.2" font-family="Courier" font-size="8.8" fill="#0b5394">DSB_README.md</text>
 <text x="334" y="123.2" font-family="Helvetica" font-size="8.6" fill="#555555">Meta-Agent, 2026-11-08, 7 commit(s)</text>
 <text x="28" y="136.4" font-family="Courier" font-size="8.8" fill="#0b5394">PROJECT_RULES.md</text>
@@ -16,86 +16,88 @@
 <text x="334" y="175.99999999999997" font-family="Helvetica" font-size="8.6" fill="#555555">Meta-Agent, 2026-11-07, 1 commit(s)</text>
 <text x="28" y="189.19999999999996" font-family="Courier" font-size="8.8" fill="#0b5394">editor/THIS_AGENTS_RULES.md</text>
 <text x="334" y="189.19999999999996" font-family="Helvetica" font-size="8.6" fill="#555555">Meta-Agent, 2026-11-07, 1 commit(s)</text>
-<text x="28" y="202.39999999999995" font-family="Courier" font-size="8.8" fill="#0b5394">editor/output/brief_reader_mind_map.md</text>
-<text x="334" y="202.39999999999995" font-family="Helvetica" font-size="8.6" fill="#555555">Meta-Agent, 2026-11-07, 1 commit(s)</text>
-<text x="28" y="215.59999999999994" font-family="Courier" font-size="8.8" fill="#0b5394">editor/output/commit_message.txt</text>
+<text x="28" y="202.39999999999995" font-family="Courier" font-size="8.8" fill="#1d6f42">editor/output/brief_reader_map_tension_proposals.md</text>
+<text x="334" y="202.39999999999995" font-family="Helvetica" font-size="8.6" fill="#555555">editor, 2026-11-08, 1 commit(s)</text>
+<text x="28" y="215.59999999999994" font-family="Courier" font-size="8.8" fill="#0b5394">editor/output/brief_reader_mind_map.md</text>
 <text x="334" y="215.59999999999994" font-family="Helvetica" font-size="8.6" fill="#555555">Meta-Agent, 2026-11-07, 1 commit(s)</text>
-<text x="28" y="228.79999999999993" font-family="Courier" font-size="8.8" fill="#0b5394">editor/output/round_assessment.md</text>
-<text x="334" y="228.79999999999993" font-family="Helvetica" font-size="8.6" fill="#555555">Meta-Agent, 2026-11-07, 1 commit(s)</text>
-<text x="28" y="241.99999999999991" font-family="Courier" font-size="8.8" fill="#0b5394">manuscript/known.md</text>
-<text x="334" y="241.99999999999991" font-family="Helvetica" font-size="8.6" fill="#555555">Meta-Agent, 2026-11-07, 1 commit(s)</text>
-<text x="28" y="255.1999999999999" font-family="Courier" font-size="8.8" fill="#0b5394">plot_themes_characters/CLAUDE.md</text>
-<text x="334" y="255.1999999999999" font-family="Helvetica" font-size="8.6" fill="#555555">Meta-Agent, 2026-11-07, 2 commit(s)</text>
-<text x="28" y="268.3999999999999" font-family="Courier" font-size="8.8" fill="#0b5394">plot_themes_characters/THIS_AGENTS_RULES.md</text>
-<text x="334" y="268.3999999999999" font-family="Helvetica" font-size="8.6" fill="#555555">Meta-Agent, 2026-11-07, 1 commit(s)</text>
-<text x="28" y="281.5999999999999" font-family="Courier" font-size="8.8" fill="#0b5394">plot_themes_characters/output/plot_themes_characters.md</text>
+<text x="28" y="228.79999999999993" font-family="Courier" font-size="8.8" fill="#1d6f42">editor/output/commit_message.txt</text>
+<text x="334" y="228.79999999999993" font-family="Helvetica" font-size="8.6" fill="#555555">editor, 2026-11-08, 2 commit(s)</text>
+<text x="28" y="241.99999999999991" font-family="Courier" font-size="8.8" fill="#1d6f42">editor/output/reader_map_readback.md</text>
+<text x="334" y="241.99999999999991" font-family="Helvetica" font-size="8.6" fill="#555555">editor, 2026-11-08, 1 commit(s)</text>
+<text x="28" y="255.1999999999999" font-family="Courier" font-size="8.8" fill="#0b5394">manuscript/known.md</text>
+<text x="334" y="255.1999999999999" font-family="Helvetica" font-size="8.6" fill="#555555">Meta-Agent, 2026-11-07, 1 commit(s)</text>
+<text x="28" y="268.3999999999999" font-family="Courier" font-size="8.8" fill="#0b5394">plot_themes_characters/CLAUDE.md</text>
+<text x="334" y="268.3999999999999" font-family="Helvetica" font-size="8.6" fill="#555555">Meta-Agent, 2026-11-07, 2 commit(s)</text>
+<text x="28" y="281.5999999999999" font-family="Courier" font-size="8.8" fill="#0b5394">plot_themes_characters/THIS_AGENTS_RULES.md</text>
 <text x="334" y="281.5999999999999" font-family="Helvetica" font-size="8.6" fill="#555555">Meta-Agent, 2026-11-07, 1 commit(s)</text>
-<text x="28" y="294.7999999999999" font-family="Courier" font-size="8.8" fill="#0b5394">reader_mind_map/CLAUDE.md</text>
-<text x="334" y="294.7999999999999" font-family="Helvetica" font-size="8.6" fill="#555555">Meta-Agent, 2026-11-07, 2 commit(s)</text>
-<text x="28" y="307.9999999999999" font-family="Courier" font-size="8.8" fill="#0b5394">reader_mind_map/THIS_AGENTS_RULES.md</text>
-<text x="334" y="307.9999999999999" font-family="Helvetica" font-size="8.6" fill="#555555">Meta-Agent, 2026-11-07, 1 commit(s)</text>
-<text x="28" y="321.1999999999999" font-family="Courier" font-size="8.8" fill="#1d6f42">reader_mind_map/output/commit_message.txt</text>
-<text x="334" y="321.1999999999999" font-family="Helvetica" font-size="8.6" fill="#555555">reader_mind_map, 2026-11-08, 1 commit(s)</text>
-<text x="28" y="334.39999999999986" font-family="Courier" font-size="8.8" fill="#1d6f42">reader_mind_map/output/reader_mind_map.md</text>
-<text x="334" y="334.39999999999986" font-family="Helvetica" font-size="8.6" fill="#555555">reader_mind_map, 2026-11-08, 4 commit(s)</text>
-<text x="28" y="347.59999999999985" font-family="Courier" font-size="8.8" fill="#0b5394">story_sequence/CLAUDE.md</text>
-<text x="334" y="347.59999999999985" font-family="Helvetica" font-size="8.6" fill="#555555">Meta-Agent, 2026-11-07, 2 commit(s)</text>
-<text x="28" y="360.79999999999984" font-family="Courier" font-size="8.8" fill="#0b5394">story_sequence/THIS_AGENTS_RULES.md</text>
-<text x="334" y="360.79999999999984" font-family="Helvetica" font-size="8.6" fill="#555555">Meta-Agent, 2026-11-07, 1 commit(s)</text>
-<text x="28" y="373.99999999999983" font-family="Courier" font-size="8.8" fill="#0b5394">story_sequence/output/story_sequence.md</text>
-<text x="334" y="373.99999999999983" font-family="Helvetica" font-size="8.6" fill="#555555">Meta-Agent, 2026-11-07, 1 commit(s)</text>
-<text x="28" y="387.1999999999998" font-family="Courier" font-size="8.8" fill="#0b5394">style/CLAUDE.md</text>
-<text x="334" y="387.1999999999998" font-family="Helvetica" font-size="8.6" fill="#555555">Meta-Agent, 2026-11-07, 2 commit(s)</text>
-<text x="28" y="400.3999999999998" font-family="Courier" font-size="8.8" fill="#0b5394">style/THIS_AGENTS_RULES.md</text>
-<text x="334" y="400.3999999999998" font-family="Helvetica" font-size="8.6" fill="#555555">Meta-Agent, 2026-11-07, 1 commit(s)</text>
-<text x="28" y="413.5999999999998" font-family="Courier" font-size="8.8" fill="#0b5394">style/output/style.md</text>
-<text x="334" y="413.5999999999998" font-family="Helvetica" font-size="8.6" fill="#555555">Meta-Agent, 2026-11-07, 1 commit(s)</text>
-<text x="28" y="426.7999999999998" font-family="Courier" font-size="8.8" fill="#0b5394">world_rules/CLAUDE.md</text>
+<text x="28" y="294.7999999999999" font-family="Courier" font-size="8.8" fill="#1d6f42">plot_themes_characters/output/commit_message.txt</text>
+<text x="334" y="294.7999999999999" font-family="Helvetica" font-size="8.6" fill="#555555">plot_themes_characters, 2026-11-08, 1 commit(s)</text>
+<text x="28" y="307.9999999999999" font-family="Courier" font-size="8.8" fill="#1d6f42">plot_themes_characters/output/plot_themes_characters.md</text>
+<text x="334" y="307.9999999999999" font-family="Helvetica" font-size="8.6" fill="#555555">plot_themes_characters, 2026-11-08, 2 commit(s)</text>
+<text x="28" y="321.1999999999999" font-family="Courier" font-size="8.8" fill="#0b5394">reader_mind_map/CLAUDE.md</text>
+<text x="334" y="321.1999999999999" font-family="Helvetica" font-size="8.6" fill="#555555">Meta-Agent, 2026-11-07, 2 commit(s)</text>
+<text x="28" y="334.39999999999986" font-family="Courier" font-size="8.8" fill="#0b5394">reader_mind_map/THIS_AGENTS_RULES.md</text>
+<text x="334" y="334.39999999999986" font-family="Helvetica" font-size="8.6" fill="#555555">Meta-Agent, 2026-11-07, 1 commit(s)</text>
+<text x="28" y="347.59999999999985" font-family="Courier" font-size="8.8" fill="#1d6f42">reader_mind_map/output/commit_message.txt</text>
+<text x="334" y="347.59999999999985" font-family="Helvetica" font-size="8.6" fill="#555555">reader_mind_map, 2026-11-08, 1 commit(s)</text>
+<text x="28" y="360.79999999999984" font-family="Courier" font-size="8.8" fill="#1d6f42">reader_mind_map/output/reader_mind_map.md</text>
+<text x="334" y="360.79999999999984" font-family="Helvetica" font-size="8.6" fill="#555555">reader_mind_map, 2026-11-08, 4 commit(s)</text>
+<text x="28" y="373.99999999999983" font-family="Courier" font-size="8.8" fill="#0b5394">story_sequence/CLAUDE.md</text>
+<text x="334" y="373.99999999999983" font-family="Helvetica" font-size="8.6" fill="#555555">Meta-Agent, 2026-11-07, 2 commit(s)</text>
+<text x="28" y="387.1999999999998" font-family="Courier" font-size="8.8" fill="#0b5394">story_sequence/THIS_AGENTS_RULES.md</text>
+<text x="334" y="387.1999999999998" font-family="Helvetica" font-size="8.6" fill="#555555">Meta-Agent, 2026-11-07, 1 commit(s)</text>
+<text x="28" y="400.3999999999998" font-family="Courier" font-size="8.8" fill="#1d6f42">story_sequence/output/commit_message.txt</text>
+<text x="334" y="400.3999999999998" font-family="Helvetica" font-size="8.6" fill="#555555">story_sequence, 2026-11-08, 1 commit(s)</text>
+<text x="28" y="413.5999999999998" font-family="Courier" font-size="8.8" fill="#1d6f42">story_sequence/output/story_sequence.md</text>
+<text x="334" y="413.5999999999998" font-family="Helvetica" font-size="8.6" fill="#555555">story_sequence, 2026-11-08, 2 commit(s)</text>
+<text x="28" y="426.7999999999998" font-family="Courier" font-size="8.8" fill="#0b5394">style/CLAUDE.md</text>
 <text x="334" y="426.7999999999998" font-family="Helvetica" font-size="8.6" fill="#555555">Meta-Agent, 2026-11-07, 2 commit(s)</text>
-<text x="28" y="439.9999999999998" font-family="Courier" font-size="8.8" fill="#0b5394">world_rules/THIS_AGENTS_RULES.md</text>
+<text x="28" y="439.9999999999998" font-family="Courier" font-size="8.8" fill="#0b5394">style/THIS_AGENTS_RULES.md</text>
 <text x="334" y="439.9999999999998" font-family="Helvetica" font-size="8.6" fill="#555555">Meta-Agent, 2026-11-07, 1 commit(s)</text>
-<text x="28" y="453.19999999999976" font-family="Courier" font-size="8.8" fill="#0b5394">world_rules/output/commit_message.txt</text>
+<text x="28" y="453.19999999999976" font-family="Courier" font-size="8.8" fill="#0b5394">style/output/style.md</text>
 <text x="334" y="453.19999999999976" font-family="Helvetica" font-size="8.6" fill="#555555">Meta-Agent, 2026-11-07, 1 commit(s)</text>
-<text x="28" y="466.39999999999975" font-family="Courier" font-size="8.8" fill="#0b5394">world_rules/output/world_rules.md</text>
+<text x="28" y="466.39999999999975" font-family="Courier" font-size="8.8" fill="#0b5394">world_rules/CLAUDE.md</text>
 <text x="334" y="466.39999999999975" font-family="Helvetica" font-size="8.6" fill="#555555">Meta-Agent, 2026-11-07, 2 commit(s)</text>
-<line x1="28" y1="482.59999999999974" x2="584" y2="482.59999999999974" stroke="#cccccc" stroke-width="0.7"/>
-<text x="28" y="496.59999999999974" font-family="Helvetica" font-size="11" font-weight="bold" fill="#111111">Git is told to ignore 53 files on disk</text>
-<text x="260" y="496.59999999999974" font-family="Helvetica" font-size="8.6" fill="#555555">the rule, and how many files it is keeping out; a rule matching nothing here is left out</text>
-<text x="28" y="511.59999999999974" font-family="Courier" font-size="8.8" fill="#9a6700">comms/</text>
-<text x="334" y="511.59999999999974" font-family="Helvetica" font-size="8.6" fill="#555555">18 file(s)</text>
-<text x="28" y="524.7999999999997" font-family="Courier" font-size="8.8" fill="#9a6700">.allow_agent_work</text>
-<text x="334" y="524.7999999999997" font-family="Helvetica" font-size="8.6" fill="#555555">12 file(s)</text>
-<text x="28" y="537.9999999999998" font-family="Courier" font-size="8.8" fill="#9a6700">.trash/</text>
-<text x="334" y="537.9999999999998" font-family="Helvetica" font-size="8.6" fill="#555555">10 file(s)</text>
-<text x="28" y="551.1999999999998" font-family="Courier" font-size="8.8" fill="#9a6700">*_audit.md</text>
-<text x="334" y="551.1999999999998" font-family="Helvetica" font-size="8.6" fill="#555555">5 file(s)</text>
-<text x="28" y="564.3999999999999" font-family="Courier" font-size="8.8" fill="#9a6700">session.log</text>
-<text x="334" y="564.3999999999999" font-family="Helvetica" font-size="8.6" fill="#555555">5 file(s)</text>
-<text x="28" y="577.5999999999999" font-family="Courier" font-size="8.8" fill="#9a6700">findings_register.md</text>
-<text x="334" y="577.5999999999999" font-family="Helvetica" font-size="8.6" fill="#555555">1 file(s)</text>
-<text x="28" y="590.8" font-family="Courier" font-size="8.8" fill="#9a6700">scratch/</text>
-<text x="334" y="590.8" font-family="Helvetica" font-size="8.6" fill="#555555">1 file(s)</text>
-<text x="28" y="604.0" font-family="Courier" font-size="8.8" fill="#9a6700">~$*</text>
-<text x="334" y="604.0" font-family="Helvetica" font-size="8.6" fill="#555555">1 file(s)</text>
-<line x1="28" y1="620.2" x2="584" y2="620.2" stroke="#cccccc" stroke-width="0.7"/>
-<text x="28" y="634.2" font-family="Helvetica" font-size="11" font-weight="bold" fill="#111111">Uncommitted at this moment</text>
-<text x="260" y="634.2" font-family="Helvetica" font-size="8.6" fill="#555555">a round still running puts its work here; read this section again when it ends</text>
-<text x="28" y="649.2" font-family="Helvetica" font-size="9.2" fill="#1d6f42">8 path(s) an agent wrote: commit_round.py commits them as that agent</text>
-<text x="28" y="662.4000000000001" font-family="Courier" font-size="8.8" fill="#1d6f42">  editor/output/commit_message.txt</text>
-<text x="28" y="675.6000000000001" font-family="Courier" font-size="8.8" fill="#1d6f42">  editor/output/reader_map_readback.md</text>
-<text x="28" y="688.8000000000002" font-family="Courier" font-size="8.8" fill="#1d6f42">  plot_themes_characters/output/commit_message.txt</text>
-<text x="28" y="702.0000000000002" font-family="Courier" font-size="8.8" fill="#1d6f42">  plot_themes_characters/output/plot_themes_characters.md</text>
-<text x="28" y="715.2000000000003" font-family="Courier" font-size="8.8" fill="#1d6f42">  story_sequence/output/commit_message.txt</text>
-<text x="28" y="728.4000000000003" font-family="Courier" font-size="8.8" fill="#1d6f42">  story_sequence/output/story_sequence.md</text>
-<text x="28" y="741.6000000000004" font-family="Courier" font-size="8.8" fill="#1d6f42">  world_rules/output/commit_message.txt</text>
-<text x="28" y="754.8000000000004" font-family="Courier" font-size="8.8" fill="#1d6f42">  world_rules/output/world_rules.md</text>
-<line x1="28" y1="771.0000000000005" x2="584" y2="771.0000000000005" stroke="#cccccc" stroke-width="0.7"/>
-<text x="28" y="785.0000000000005" font-family="Helvetica" font-size="11" font-weight="bold" fill="#111111">Colours</text>
-<rect x="28" y="793.0000000000005" width="9" height="9" fill="#7a3e9d"/>
-<text x="43" y="800.0000000000005" font-family="Helvetica" font-size="9" fill="#333333">committed as the author, by author_commit.py</text>
-<rect x="28" y="807.0000000000005" width="9" height="9" fill="#1d6f42"/>
-<text x="43" y="814.0000000000005" font-family="Helvetica" font-size="9" fill="#333333">committed as that agent, by commit_round.py</text>
-<rect x="28" y="821.0000000000005" width="9" height="9" fill="#0b5394"/>
-<text x="43" y="828.0000000000005" font-family="Helvetica" font-size="9" fill="#333333">committed as the Meta-Agent, by hand</text>
-<rect x="28" y="835.0000000000005" width="9" height="9" fill="#9a6700"/>
-<text x="43" y="842.0000000000005" font-family="Helvetica" font-size="9" fill="#333333">in no commit: Git is told to ignore it</text></svg>
+<text x="28" y="479.59999999999974" font-family="Courier" font-size="8.8" fill="#0b5394">world_rules/THIS_AGENTS_RULES.md</text>
+<text x="334" y="479.59999999999974" font-family="Helvetica" font-size="8.6" fill="#555555">Meta-Agent, 2026-11-07, 1 commit(s)</text>
+<text x="28" y="492.7999999999997" font-family="Courier" font-size="8.8" fill="#1d6f42">world_rules/output/commit_message.txt</text>
+<text x="334" y="492.7999999999997" font-family="Helvetica" font-size="8.6" fill="#555555">world_rules, 2026-11-08, 2 commit(s)</text>
+<text x="28" y="505.9999999999997" font-family="Courier" font-size="8.8" fill="#1d6f42">world_rules/output/world_rules.md</text>
+<text x="334" y="505.9999999999997" font-family="Helvetica" font-size="8.6" fill="#555555">world_rules, 2026-11-08, 3 commit(s)</text>
+<line x1="28" y1="522.1999999999997" x2="584" y2="522.1999999999997" stroke="#cccccc" stroke-width="0.7"/>
+<text x="28" y="536.1999999999997" font-family="Helvetica" font-size="11" font-weight="bold" fill="#111111">Git is told to ignore 57 files on disk</text>
+<text x="260" y="536.1999999999997" font-family="Helvetica" font-size="8.6" fill="#555555">the rule, and how many files it is keeping out; a rule matching nothing here is left out</text>
+<text x="28" y="551.1999999999997" font-family="Courier" font-size="8.8" fill="#9a6700">comms/</text>
+<text x="334" y="551.1999999999997" font-family="Helvetica" font-size="8.6" fill="#555555">21 file(s)</text>
+<text x="28" y="564.3999999999997" font-family="Courier" font-size="8.8" fill="#9a6700">.allow_agent_work</text>
+<text x="334" y="564.3999999999997" font-family="Helvetica" font-size="8.6" fill="#555555">12 file(s)</text>
+<text x="28" y="577.5999999999998" font-family="Courier" font-size="8.8" fill="#9a6700">.trash/</text>
+<text x="334" y="577.5999999999998" font-family="Helvetica" font-size="8.6" fill="#555555">10 file(s)</text>
+<text x="28" y="590.7999999999998" font-family="Courier" font-size="8.8" fill="#9a6700">*_audit.md</text>
+<text x="334" y="590.7999999999998" font-family="Helvetica" font-size="8.6" fill="#555555">5 file(s)</text>
+<text x="28" y="603.9999999999999" font-family="Courier" font-size="8.8" fill="#9a6700">session.log</text>
+<text x="334" y="603.9999999999999" font-family="Helvetica" font-size="8.6" fill="#555555">5 file(s)</text>
+<text x="28" y="617.1999999999999" font-family="Courier" font-size="8.8" fill="#9a6700">findings_register.md</text>
+<text x="334" y="617.1999999999999" font-family="Helvetica" font-size="8.6" fill="#555555">1 file(s)</text>
+<text x="28" y="630.4" font-family="Courier" font-size="8.8" fill="#9a6700">round_assessment.md</text>
+<text x="334" y="630.4" font-family="Helvetica" font-size="8.6" fill="#555555">1 file(s)</text>
+<text x="28" y="643.6" font-family="Courier" font-size="8.8" fill="#9a6700">scratch/</text>
+<text x="334" y="643.6" font-family="Helvetica" font-size="8.6" fill="#555555">1 file(s)</text>
+<text x="28" y="656.8000000000001" font-family="Courier" font-size="8.8" fill="#9a6700">~$*</text>
+<text x="334" y="656.8000000000001" font-family="Helvetica" font-size="8.6" fill="#555555">1 file(s)</text>
+<line x1="28" y1="673.0000000000001" x2="584" y2="673.0000000000001" stroke="#cccccc" stroke-width="0.7"/>
+<text x="28" y="687.0000000000001" font-family="Helvetica" font-size="11" font-weight="bold" fill="#111111">Uncommitted at this moment</text>
+<text x="260" y="687.0000000000001" font-family="Helvetica" font-size="8.6" fill="#555555">a round still running puts its work here; read this section again when it ends</text>
+<text x="28" y="702.0000000000001" font-family="Helvetica" font-size="9.2" fill="#1d6f42">2 path(s) an agent wrote: commit_round.py commits them as that agent</text>
+<text x="28" y="715.2000000000002" font-family="Courier" font-size="8.8" fill="#1d6f42">  editor/output/brief_reader_map_tension_proposals.md</text>
+<text x="28" y="728.4000000000002" font-family="Courier" font-size="8.8" fill="#1d6f42">  editor/output/commit_message.txt</text>
+<line x1="28" y1="744.6000000000003" x2="584" y2="744.6000000000003" stroke="#cccccc" stroke-width="0.7"/>
+<text x="28" y="758.6000000000003" font-family="Helvetica" font-size="11" font-weight="bold" fill="#111111">Colours</text>
+<rect x="28" y="766.6000000000003" width="9" height="9" fill="#7a3e9d"/>
+<text x="43" y="773.6000000000003" font-family="Helvetica" font-size="9" fill="#333333">committed as the author, by author_commit.py</text>
+<rect x="28" y="780.6000000000003" width="9" height="9" fill="#1d6f42"/>
+<text x="43" y="787.6000000000003" font-family="Helvetica" font-size="9" fill="#333333">committed as that agent, by commit_round.py</text>
+<rect x="28" y="794.6000000000003" width="9" height="9" fill="#0b5394"/>
+<text x="43" y="801.6000000000003" font-family="Helvetica" font-size="9" fill="#333333">committed as the Meta-Agent, by hand</text>
+<rect x="28" y="808.6000000000003" width="9" height="9" fill="#9a6700"/>
+<text x="43" y="815.6000000000003" font-family="Helvetica" font-size="9" fill="#333333">in no commit: Git is told to ignore it</text></svg>

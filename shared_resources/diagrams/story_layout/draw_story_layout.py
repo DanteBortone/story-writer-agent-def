@@ -89,6 +89,7 @@ ROWS = [
 # paths need no root in front of them.
 CONTAINER = [
     ("/work/shared_resources/", "read-only: what holds for every story agent", DEF),
+    ("/skills/core/", "read-only: the writing skill and the sleep skill, from the Meta-Agent", META),
     ("/work/PROJECT_RULES.md", "read-only: what holds for every agent of this story", STORY),
     ("/work/rules/AGENT_TYPE_RULES.md", "read-only: its own type's, bound from its folder", DEF),
     ("/work/general/general_style.md", "read-write for the style auditor alone", DEF),

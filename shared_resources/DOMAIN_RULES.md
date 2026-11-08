@@ -64,8 +64,27 @@ The author locks text by marking it, in the manuscript and in any of the five do
 * STO-F04: State a finding's evidence. Where a finding rests on a reading the manuscript permits but does not compel, say that, and give the reading you think likelier.
 * STO-F05: Raise no finding outside what your own type's rules give you, however plain the fault: write it in your notes under the agent that owns it, and let the merge route it.
 
+## The skills you read, and the name you sign
+
+Two shared skills are bound into every container of this domain at `/skills/core/` and imported at the end of this file, so both are in your context when you start. They are the Meta-Agent's, read-only here, and the domain keeps no copy of either.
+
+* STO-K01: Follow the writing skill in everything you write: a reply to the author, a finding, the document you maintain, a brief, and your commit message. Its whole text is in your context already, imported by this file, so do not read its file: a second copy costs the same context twice.
+* STO-K02: Sign every reply with your short name, which the writing skill's first requirement asks for and which is one of these: World for world rules, Plot for plot, themes and characters, Sequence for story sequence, Reader for the reader mind map, Style for style, Editor for the editor.
+* STO-K03: Write a finding so that the author can act on it without opening your document: the words of the thing before its code, every time, and never a position in a list.
+* STO-K04: Run the writing skill's check on a draft only where you have a shell, which is a session the author drives. A round gives you no shell at all, so there follow the rules as you write: nothing checks the text after you.
+* STO-K05: Sleep only when the author tells you to, in a session they are driving, and follow the sleep skill when they do. A round never sleeps: it ends when the audit is written.
+* STO-K06: Keep your digests and your one roll-up in `digests/` and `rollup.md` in your own folder, which is the folder you write and which the round's commit carries. The skill's own talk of clones and slots is the cluster's, and nothing here has either: one agent, one session at a time.
+
 ## What stays with the user
 
 * STO-U01: Leave to the user every consequential choice about the story: what happens, what it means, and what a character is for.
 * STO-U02: Propose a change to the document you maintain, and make it, where it follows from what the user has already settled; where it would change what the story is, write the finding and leave the document as it is.
 * STO-U03: Where two agents' findings cannot both be carried out, the user decides. Say so in the finding and do not negotiate it with the other agent.
+
+
+## The writing and sleep skills themselves
+
+The two lines below import the shared skills into every session that reads this file, which is every agent's of this domain. They are imported here rather than in each agent's own rule file so that one change reaches all six, and they are last because the rules that shape a reply are at the writing skill's end.
+
+@/skills/core/communication-style/SKILL.md
+@/skills/core/session-digest/SKILL.md

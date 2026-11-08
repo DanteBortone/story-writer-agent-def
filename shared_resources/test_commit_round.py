@@ -38,7 +38,10 @@ def build(root):
         (story / name / "output" / f"{name}.md").write_text(f"# {name}\n")
     (story / "manuscript").mkdir()
     (story / "manuscript" / "known.md").write_text("# KNOWN\n\n**[C01-P001]** A line.\n")
-    (story / ".gitignore").write_text("*_audit.md\nscratch/\n")
+    # The same rules the real story has: an audit, a session log and an agent's own
+    # commit message are not tracked, so a commit carries none of them.
+    (story / ".gitignore").write_text(
+        "*_audit.md\nscratch/\nsession.log\ncommit_message.txt\n")
     git(story, "init", "-q")
     git(story, "add", "-A")
     git(story, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "first")
@@ -86,6 +89,9 @@ def main():
                "a commit carries one agent's folder and not another's")
         expect("_audit.md" not in git(story, "log", "--name-only"),
                "an ignored file is in no commit")
+        expect("commit_message.txt" not in git(story, "log", "--name-only"),
+               "an agent's message file is in no commit, though the commit carries "
+               "its words")
         expect(C.changed(story, "world_rules") == [],
                "nothing of that agent's is left uncommitted")
 
