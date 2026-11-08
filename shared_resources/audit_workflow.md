@@ -2,6 +2,14 @@
 
 One pass of the five auditors over one state of the manuscript, from the commit it starts at to the writer's reply. Every auditor follows it; what each one looks for is in its own type rules.
 
+## Where a brief comes in
+
+* RND-B01: A round may be started by the author alone, or by a brief the author has approved, which is the editor's plan for one change to the story.
+* RND-B02: An auditor reads its own inbox before it starts: a brief's part for that auditor is an item there, and it says what must change in the document that auditor keeps.
+* RND-B03: Change what the brief asks of your own document before auditing the manuscript against it, so that the round reads the manuscript against the document the author approved.
+* RND-B04: Where you disagree with the brief's part for you, make the change and write the disagreement as a finding. The author settles it; neither the editor nor you settles it alone.
+* RND-B05: Where a brief asks for something in a document you do not keep, leave it alone and say so in your notes: the item was misdelivered, and acting on it would put two hands on one document.
+
 ## Starting
 
 * RND-S01: A round starts from one commit of the story's repository, and every auditor in it reads that same manuscript.

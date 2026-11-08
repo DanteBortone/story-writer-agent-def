@@ -139,3 +139,31 @@ questions:
     stops where the domain has no type of that folder's name, which is what a misspelled
     folder looks like; nothing in a round parses YAML, so a laptop needs no package
     installed; the retired file stays in the story's history.
+
+- id: SW7
+  question: Who turns an idea of the author's into work for the five auditors?
+  state: decided
+  decision: >-
+    An editor, which is the one agent that reads the whole story at once. It writes
+    briefs and assessments in its own folder, delivers each auditor's part of an
+    approved brief into that auditor's inbox, and writes no part of the story: not the
+    manuscript, not a governing document, not a ruling on a conflict. It starts no
+    round.
+  decided_by: the user
+  date: '2026-11-07'
+  note: >-
+    What prompted it: the user asked for an agent to discuss the story with, one that
+    would break a large change into the parts each auditor must make and plan the round,
+    and asked whether that is the editor or the writer. It is not the writer: that role
+    is narrow on purpose, changing only the passages the register names, which is what
+    lets a script refuse a returned manuscript that changed anything else. The user had
+    thought of it as the project manager's work, and the two part company on what each
+    must have read: the editor has to have read the story, a manager has to have read
+    the state of the work. Consequences: an eighth type in the domain, a folder in the
+    story, and a section of the round's workflow saying where a brief enters and what an
+    auditor does with the part addressed to it; the editor is the one agent bound into
+    the others' inboxes, read-write, and that is the only place it may write outside its
+    own folder; a round runs the auditors, which are the agents whose folder holds a
+    document of their own name, so the editor is driven and never run in a round. What
+    is not built: no project manager, because one story with the author present needs a
+    command rather than an agent to keep things moving.

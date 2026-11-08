@@ -13,13 +13,16 @@ shared_resources/     what every agent of this domain reads or runs
   merge_audits.py       collects their audits into the register, with its own checks
   check_manuscript.py   checks the manuscript the writer returns, with its own checks
   diagrams/story_layout/  the folders, drawn
-<type>/rules/AGENT_TYPE_RULES.md  one folder per agent type, seven of them
+<type>/rules/AGENT_TYPE_RULES.md  one folder per agent type, eight of them
 reader_mind_map/reader_knowledge_procedure.md   the five passes that auditor makes
+editor/brief_template.md                        the shape of a plan for one change
 style/general/general_style.md                  the style that holds for every story
 QUESTIONS.yaml        this domain's decisions, each with what prompted it
 ```
 
-Five agent types audit a manuscript, each maintaining one document and auditing the manuscript against it: world rules, plot and themes and characters, story sequence, the reader's mind map, and style. The writer type is the one that changes the manuscript, which for "Known" is outside this system. The meta type is what the Meta-Agent adds when it works on this domain.
+Five agent types audit a manuscript, each maintaining one document named after it and auditing the manuscript against that document: world rules, plot and themes and characters, story sequence, the reader's mind map, and style. The editor is the one agent that reads the whole story at once: it turns an idea of the author's into a plan for the others and writes no part of the story itself. The writer changes the manuscript, which for "Known" is outside this system. The meta type is what the Meta-Agent adds when it works on this domain.
+
+A round runs the auditors, which are the agents whose folder holds a document of their own name. The editor has none, so it is driven rather than run.
 
 **On your Mac:** on the host, from this folder. It prints what each auditor's container would be given and starts nothing.
 

@@ -58,12 +58,12 @@ def token_path(root):
     return pathlib.Path(named) if named else root / "system" / "story_token"
 
 
-def auditors(story):
-    """The agents of this story, by the name of the folder each one works in. A folder
-    that holds `output/` is an agent's, and the domain has a folder of the same name
-    holding that type's rules: the layout is the whole of it, and no table repeats it.
-    A folder the domain has no type for stops the round rather than running with no
-    rules, which is what a misspelled folder name looks like."""
+def agents(story):
+    """Every agent of this story, by the name of the folder it works in. A folder that
+    holds `output/` is an agent's, and the domain has a folder of the same name holding
+    that type's rules: the layout is the whole of it, and no table repeats it. A folder
+    the domain has no type for stops the round rather than running with no rules, which
+    is what a misspelled folder name looks like."""
     found = [d.name for d in sorted(story.iterdir()) if (d / "output").is_dir()]
     if not found:
         fail(f"{story} has no agent folder: one folder per agent, each with an output/")
@@ -72,6 +72,15 @@ def auditors(story):
             fail(f"{story}/{name}/ is an agent folder and {HERE.name}/{name}/ is not a "
                  f"type, so that agent would start with no rules")
     return found
+
+
+def auditors(story):
+    """The agents a round runs: the ones that maintain a document and audit the
+    manuscript against it. An auditor's document carries the name of the agent that
+    keeps it, `world_rules/output/world_rules.md`, so an agent folder with no such file
+    is one that audits nothing, which the editor is."""
+    return [name for name in agents(story)
+            if (story / name / "output" / f"{name}.md").is_file()]
 
 
 def binds(story, name):
@@ -95,6 +104,18 @@ def binds(story, name):
         rows.append((carried, f"{WORKDIR}/{carried.name}", mode))
     for carried in sorted((HERE / name).glob("*.md")):
         rows.append((carried, f"{WORKDIR}/{carried.name}", "ro"))
+    register = story / "findings_register.md"
+    if register.is_file():
+        rows.append((register, f"{WORKDIR}/findings_register.md", "ro"))
+    # The editor is the one agent that hands work to the others, and an inbox is the
+    # channel for it: it writes there and nowhere else in another agent's folder.
+    if name == "editor":
+        for other in sorted(d.name for d in story.iterdir() if (d / "output").is_dir()):
+            if other == name:
+                continue
+            inbox = story / other / "comms" / "inbox"
+            inbox.mkdir(parents=True, exist_ok=True)
+            rows.append((inbox, f"{WORKDIR}/inbox/{other}", "rw"))
     return rows
 
 
@@ -155,7 +176,7 @@ def main(argv=None):
     if not (story / "manuscript").is_dir():
         fail(f"{story} holds no manuscript/, so it is not a story folder")
     root = story.parent.parent
-    names = auditors(story)
+    names = agents(story) if a.remote else auditors(story)
     if a.only:
         if a.only not in names:
             fail(f"{a.only} is not one of {', '.join(names)}")
