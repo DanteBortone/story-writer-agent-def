@@ -14,6 +14,8 @@ shared_resources/     what every agent of this domain reads or runs
   check_manuscript.py   checks the manuscript the writer returns, with its own checks
   commit_round.py       commits each agent's folder after a round, with its own checks
   marks.py              reads the author's marks, and says which are malformed
+  author_commit.py      commits the author's own edits, outside a round
+  author_decisions_template.md  the shape of a story's author_decisions.md
   diagrams/story_layout/  the folders, drawn
 <type>/rules/AGENT_TYPE_RULES.md  one folder per agent type, eight of them
 reader_mind_map/reader_knowledge_procedure.md   the five passes that auditor makes

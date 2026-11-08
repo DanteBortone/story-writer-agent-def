@@ -43,7 +43,18 @@ The author locks text by marking it, in the manuscript and in any of the five do
 * STO-M04: Move no mark, delete no mark, and add none. Only the author marks and unmarks text, and removing a mark is how the author unlocks a passage.
 * STO-M05: Write a finding and leave the passage alone where you think a marked passage is wrong. The author rules on it.
 * STO-M06: Leave every mark in the text you write. Do not record a mark, strip it, and put it back: a mark that is rewritten is a mark that can be lost.
+* STO-M08: Read a mark inside another mark as malformed, and change nothing in either. Marks do not nest, so a line that must hold word for word inside a passage marked `gist` is marked by ending the `gist` and opening an `exact` beside it.
 * STO-M07: Read the marks in the document you maintain as the author's, exactly as in the manuscript. An entry the author marked is not yours to reword, and one the author removed is not yours to restore.
+
+## What the author has decided
+
+`author_decisions.md` at the top of the story holds what must outlive a round: the findings the author has rejected, the passages and entries locked by locator rather than by a mark in the text, the story decisions more than one document depends on, and the things removed that are not to come back. A container is given it read-only, as the register is.
+
+* STO-W01: Read `author_decisions.md` before you write a finding, and read it again before you change the document you maintain.
+* STO-W02: Write nothing in it. It is the author's alone, and a request to change it is a finding like any other.
+* STO-W03: Raise no finding that the author has rejected there, unless the passage it names has changed since the date on that row. Say in the finding what changed.
+* STO-W04: Treat a locator locked there exactly as an `exact` mark in the text, and something named there as removed exactly as a `removed` mark.
+* STO-W05: Hold a decision recorded there as settled, and write a finding rather than working around it where your own document disagrees with it.
 
 ## Findings
 
@@ -51,7 +62,7 @@ The author locks text by marking it, in the manuscript and in any of the five do
 * STO-F02: Give every finding a locator the writer can act on: the paragraph code, a short quote, the requirement in your document that it breaks, and the change you propose.
 * STO-F03: Report a finding against the manuscript, never against another agent's document; where another agent's document is what is wrong, say so in the finding and name that agent.
 * STO-F04: State a finding's evidence. Where a finding rests on a reading the manuscript permits but does not compel, say that, and give the reading you think likelier.
-* STO-F05: Raise no finding outside what your entry's `should_do` names, however plain the fault: write it in your notes under the agent that owns it, and let the merge route it.
+* STO-F05: Raise no finding outside what your own type's rules give you, however plain the fault: write it in your notes under the agent that owns it, and let the merge route it.
 
 ## What stays with the user
 

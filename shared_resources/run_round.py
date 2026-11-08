@@ -41,7 +41,8 @@ WORKDIR = "/work"
 # than asking, and nobody is watching to answer: an auditor that cannot write is an
 # auditor that reports nothing.
 TOOLS = "Read,Write,Edit,Glob,Grep,LS,TodoWrite"
-PROMPT = ("Read comms/inbox/ in your own folder first and act on any item there, then "
+PROMPT = ("Read comms/inbox/ in your own folder first and act on any item that "
+          "carries a brief the author approved, then "
           "audit the manuscript at ../manuscript/ against the document you maintain, "
           "following your own rules and ../shared_resources/audit_workflow.md. Write "
           "what you find into output/{name}_audit.md in the table that workflow gives. "
@@ -108,9 +109,10 @@ def binds(story, name):
         rows.append((carried, f"{WORKDIR}/{carried.name}", mode))
     for carried in sorted((HERE / name).glob("*.md")):
         rows.append((carried, f"{WORKDIR}/{carried.name}", "ro"))
-    register = story / "findings_register.md"
-    if register.is_file():
-        rows.append((register, f"{WORKDIR}/findings_register.md", "ro"))
+    for name_ in ("findings_register.md", "author_decisions.md", "author_locks.md"):
+        beside = story / name_
+        if beside.is_file():
+            rows.append((beside, f"{WORKDIR}/{name_}", "ro"))
     # The editor is the one agent that hands work to the others, and an inbox is the
     # channel for it: it writes there and nowhere else in another agent's folder.
     if name == "editor":
