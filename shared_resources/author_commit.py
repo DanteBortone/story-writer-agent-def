@@ -7,20 +7,27 @@
 it committed, as you.
 
 The author edits anywhere: the manuscript, any of the five documents, the marks in
-either. An agent's commit carries one agent's folder and is authored by that agent
-(`commit_round.py`); this carries whatever the author changed and is authored by the
-author, which is what lets a check tell a mark the author removed from a mark an agent
-dropped.
+either, `author_decisions.md`. An agent's commit carries one agent's folder and is
+authored by that agent (`commit_round.py`); this carries what the author changed and is
+authored by the author, which is what lets a check tell a mark the author removed from a
+mark an agent dropped.
 
-Run it before starting a round, so that the round's checks compare against a state you
-put there. It refuses to commit while an agent's audit is newer than the last round's
-register, which is what an unfinished round looks like from here.
+So it commits only what the author writes: everything outside every agent's folder, and
+each agent's own document, `<agent>/output/<agent>.md`, which the author edits between
+rounds. Anything else uncommitted inside an agent's folder is a round nobody has
+committed, and it stops this run rather than being committed as the author's. The order
+is `commit_round.py` first, which commits each agent's folder as that agent, and this
+afterwards.
+
+One case it cannot tell apart: an agent that changed its document in a round and left
+no other trace, where the author has also edited that document since. `run_round.py`
+refuses to start a round while anything in the story is uncommitted, which is what keeps
+the two from overlapping.
 """
 import argparse
 import pathlib
 import subprocess
 import sys
-
 
 def git(story, *args, check=True):
     done = subprocess.run(["git", "-C", str(story), *args],
@@ -38,6 +45,51 @@ def who(story):
     return name or "author", mail or "author@known.local"
 
 
+def status(story):
+    """Every path Git reports as changed, ignored files left out. A rename is reported
+    as two paths with an arrow between them, and the one that matters is where the file
+    is now."""
+    paths = []
+    for line in git(story, "status", "--porcelain").splitlines():
+        if not line.strip():
+            continue
+        path = line[3:].strip()
+        if " -> " in path:
+            path = path.split(" -> ", 1)[1]
+        paths.append(path.strip('"'))
+    return paths
+
+
+def agents(story):
+    """A folder holding `output/` is an agent's, which is the rule the round uses."""
+    return [d.name for d in sorted(story.iterdir()) if (d / "output").is_dir()]
+
+
+def split(story, paths):
+    """What of those paths is the author's to commit and what is an agent's.
+
+    An agent's own document is the author's: they edit it between rounds, and
+    `commit_round.py` has already committed whatever the agent did to it. Every other
+    path inside an agent's folder is that agent's work, and a commit that carried it
+    under the author's name would leave a check unable to tell one from the other."""
+    names = agents(story)
+    mine, theirs = [], []
+    for path in paths:
+        name = path.split("/", 1)[0]
+        if name in names and path != f"{name}/output/{name}.md":
+            theirs.append(path)
+        else:
+            mine.append(path)
+    return sorted(mine), sorted(theirs)
+
+
+def listing(paths, limit=20):
+    out = [f"  {path}" for path in paths[:limit]]
+    if len(paths) > limit:
+        out.append(f"  and {len(paths) - limit} more")
+    return "\n".join(out)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("story")
@@ -50,22 +102,25 @@ def main(argv=None):
     if not (story / ".git").exists():
         sys.exit(f"author_commit: {story} is not a repository")
 
-    changed = [line[3:].strip() for line in
-               git(story, "status", "--porcelain").splitlines() if line.strip()]
-    if not changed:
-        print("nothing has changed since the last commit")
+    mine, theirs = split(story, status(story))
+    if theirs:
+        sys.exit(f"author_commit: {len(theirs)} uncommitted path(s) inside an agent's "
+                 f"folder, which are that agent's and not yours:\n{listing(theirs)}\n\n"
+                 f"Commit the round first, which commits each agent's folder as that "
+                 f"agent, and run this again. Nothing was committed.\n"
+                 f"  python3 shared_resources/commit_round.py {a.story}")
+    if not mine:
+        print("nothing of yours has changed since the last commit")
         return 0
-    print(f"{len(changed)} path(s):")
-    for path in sorted(changed)[:20]:
-        print(f"  {path}")
-    if len(changed) > 20:
-        print(f"  and {len(changed) - 20} more")
+
+    print(f"{len(mine)} path(s) of yours:")
+    print(listing(mine))
     if a.dry_run:
         print("\nnothing committed: this was a dry run")
         return 0
 
     name, mail = who(story)
-    git(story, "add", "-A")
+    git(story, "add", "--", *mine)
     git(story, "-c", f"user.name={name}", "-c", f"user.email={mail}",
         "commit", "-q", "-m", f"{a.message}\n\nThe author's own edit, outside a round.")
     print(f"\ncommitted as {name}: {a.message}")

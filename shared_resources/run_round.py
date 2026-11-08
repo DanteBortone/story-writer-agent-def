@@ -16,6 +16,11 @@ decides what is bound, not what may be written inside it.
 `--print` writes no container: it prints the command for each auditor, which is how the
 binds are read before anything runs. `--only NAME` runs one auditor.
 
+A round refuses to start while the story has uncommitted changes: the containers read
+the working folder, and a check on what comes back compares it against the commit the
+round started from. `author_commit.py` commits the author's own edits and
+`commit_round.py` each agent's folder; `--uncommitted` starts anyway.
+
 The sign-in token is read from `system/story_token`, or from the file STORY_TOKEN names,
 and passed in the environment as CLAUDE_CODE_OAUTH_TOKEN. The file is bound into no
 container. With no token the script stops and says so, because five containers would each
@@ -33,6 +38,7 @@ import sys
 import time
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import author_commit  # noqa: E402
 import merge_audits  # noqa: E402
 
 HERE = pathlib.Path(__file__).resolve().parents[1]     # the domain repository
@@ -136,6 +142,43 @@ def mark(rows):
                 marker.touch()
 
 
+def committed(story, blocking=True, allow=False):
+    """Stop a round that would read text no commit holds.
+
+    A container reads the manuscript and the documents from the working folder rather
+    than from a commit, so an uncommitted edit of the author's is text the register
+    points at and the history does not hold, and an uncommitted change of an agent's is
+    a round nobody has committed. Either way a check on what came back has no state to
+    compare against. The author's own edits go in with `author_commit.py`, an agent's
+    folder with `commit_round.py`, and this says which of the two is waiting.
+    """
+    mine, theirs = author_commit.split(story, author_commit.status(story))
+    if not (mine or theirs):
+        return
+    # One command at a time, in the order they run: committing the round carries the
+    # document an agent changed as well, so what is left of the author's is only known
+    # after that. The author's own commit refuses while an agent's folder is uncommitted,
+    # which is the same order said twice.
+    if theirs:
+        lines = [f"{len(theirs)} path(s) an agent wrote and nobody has committed: "
+                 + ", ".join(theirs[:4]),
+                 f"  python3 shared_resources/commit_round.py {story}",
+                 "then start the round again: that commit may carry an agent's "
+                 "document too, and what is left is yours."]
+    else:
+        lines = [f"{len(mine)} path(s) of your own, uncommitted: "
+                 + ", ".join(mine[:4]),
+                 f'  python3 shared_resources/author_commit.py {story} '
+                 f'-m "what you changed"']
+    text = "\n".join(lines)
+    if allow or not blocking:
+        print("note: the story has uncommitted changes, so this session reads text no "
+              "commit holds\n" + text)
+        return
+    fail("the story has uncommitted changes, so a round would audit text no commit "
+         "holds:\n" + text + "\n--uncommitted runs it anyway.")
+
+
 def command(story, name, token, image, write_markers=True, remote=None, talk=False):
     """The one `docker run` for an agent.
 
@@ -148,8 +191,15 @@ def command(story, name, token, image, write_markers=True, remote=None, talk=Fal
     rows = binds(story, name)
     if write_markers:
         mark(rows)
-    cmd = ["docker", "run", "--rm", "-i" if not (remote or talk) else "-it",
+    cmd = ["docker", "run", "--rm",
            "-v", f"{story.parent.parent}/system/homes/{name}:/claude_home:rw"]
+    if remote or talk:
+        # A session the author types into needs the terminal. An unattended one is
+        # given neither `-i` nor a terminal: with `-i` the container's standard input
+        # is a pipe from whatever started the round, Claude Code in print mode reads a
+        # pipe to its end before it begins, and the end never comes, so the round waits
+        # on the author's terminal until they press Ctrl-D.
+        cmd.insert(3, "-it")
     for src, dst, mode in rows:
         cmd += ["-v", f"{src}:{dst}:{mode}"]
     if not (remote or talk):
@@ -228,6 +278,10 @@ def main(argv=None):
                          "starts nothing, because each one wants a terminal of its own")
     # The same image the Meta-Agent's own launcher starts, which AGENT_IMAGE names on
     # a machine that has moved off the default tag.
+    ap.add_argument("--uncommitted", action="store_true",
+                    help="start although the story has uncommitted changes, which "
+                         "leaves the checks on what comes back nothing to compare "
+                         "against")
     ap.add_argument("--image", default=os.environ.get("AGENT_IMAGE", "agent_base:0.1.21"))
     a = ap.parse_args(argv)
 
@@ -252,7 +306,15 @@ def main(argv=None):
     if a.setup_token:
         return setup_token(story.parent.parent, a.image)
 
-    if (a.talk or a.remote) and len(names) == 1:
+    # Before any container starts: a round reads the working folder, so what it reads
+    # has to be what the history holds. A session the author sits with is told rather
+    # than stopped, because they are there to see it.
+    if not a.show:
+        committed(story, blocking=not (a.talk or a.remote), allow=a.uncommitted)
+
+    # `--print` prints and starts nothing, including here: a session the author would
+    # have typed into is a command to read like any other.
+    if (a.talk or a.remote) and len(names) == 1 and not a.show:
         one = names[0]
         cmd = command(story, one, "", a.image, talk=a.talk,
                       remote=a.remote if a.remote else None)
@@ -302,8 +364,11 @@ def main(argv=None):
             continue
         log = (story / name / "output" / "session.log").open("w")
         try:
+            # Standard input is closed as well as unbound: either alone stops the
+            # wait, and both together mean no way of starting a round can reintroduce it.
             started[name] = (subprocess.Popen(cmd, stdout=log,
-                                              stderr=subprocess.STDOUT), log)
+                                              stderr=subprocess.STDOUT,
+                                              stdin=subprocess.DEVNULL), log)
         except FileNotFoundError:
             log.close()
             fail("docker is not on PATH: start Docker Desktop, or run this on the host "

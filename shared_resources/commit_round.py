@@ -80,15 +80,21 @@ def main(argv=None):
         sys.exit(f"commit_round: {story} is not a repository")
 
     made = 0
+    theirs = set()
     for name in agents(story):
         files = changed(story, name)
         if not files:
             print(f"  {name}: nothing changed")
             continue
+        theirs.update(files)
         made += commit(story, name, files, a.dry_run)
 
+    # What is left for the author. On a dry run nothing has been committed yet, so the
+    # paths this run would have taken are taken out here, or they would be reported as
+    # the author's as well as the agents'.
     rest = [line[3:].strip() for line in
             git(story, "status", "--porcelain").splitlines() if line.strip()]
+    rest = [path for path in rest if path not in theirs]
     if rest:
         print(f"\n{len(rest)} path(s) outside any agent's folder, which are yours to "
               f"commit: {', '.join(sorted(rest)[:6])}")

@@ -6,6 +6,8 @@
 It builds a repository in a temporary directory with three agent folders, changes some
 of them, and reads what the commits say. Nothing here touches a real story.
 """
+import contextlib
+import io
 import pathlib
 import subprocess
 import sys
@@ -56,9 +58,15 @@ def main():
         (story / "style" / "output" / "style.md").write_text("# style\nST-03\n")
         (story / "style" / "output" / "style_audit.md").write_text("| a | b |\n")
 
-        C.main([str(story), "--dry-run"])
+        said = io.StringIO()
+        with contextlib.redirect_stdout(said):
+            C.main([str(story), "--dry-run"])
+        said = said.getvalue()
+        print(said, end="")
         expect(git(story, "log", "--oneline").count("\n") == 1,
                "a dry run commits nothing")
+        expect("world_rules.md" not in said.split("outside any agent")[-1],
+               "and does not report a path it would commit as the author's as well")
 
         C.main([str(story)])
         log = git(story, "log", "--format=%an|%s")
