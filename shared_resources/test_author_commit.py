@@ -104,10 +104,17 @@ def main():
                "an ignored file is not reported, since Git does not see it")
 
         mine, theirs = A.split(story, A.status(story))
-        expect("world_rules/output/world_rules.md" in mine,
-               f"an agent's document alone is the author's to commit: {mine}")
-        expect(theirs == ["world_rules/output/commit_message.txt"],
-               f"and every other path in that folder is the agent's: {theirs}")
+        expect(theirs == ["world_rules/output/commit_message.txt",
+                          "world_rules/output/world_rules.md"],
+               f"a document in a folder with other uncommitted work is the agent's "
+               f"too, since a round changed it: {theirs}")
+        expect(not mine, f"and nothing in that folder is the author's: {mine}")
+
+        # the same document, in a folder with nothing else uncommitted, is the author's
+        edited = {"style/output/style.md"}
+        mine, theirs = A.split(story, list(edited))
+        expect(mine == ["style/output/style.md"] and not theirs,
+               f"an agent's document on its own is the author's to commit: {mine}")
 
         # with the round committed, the author's own edit goes through again
         subprocess.run([sys.executable, str(HERE / "commit_round.py"), str(story)],

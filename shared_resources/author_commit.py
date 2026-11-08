@@ -80,6 +80,14 @@ def split(story, paths):
             theirs.append(path)
         else:
             mine.append(path)
+    # A document in a folder that holds other uncommitted work was changed in a round
+    # nobody has committed, so it is that agent's too. Once `commit_round.py` has run
+    # the folder is clean, and a change to the document after that is the author's.
+    busy = {path.split("/", 1)[0] for path in theirs}
+    for path in list(mine):
+        if path.split("/", 1)[0] in busy:
+            mine.remove(path)
+            theirs.append(path)
     return sorted(mine), sorted(theirs)
 
 
