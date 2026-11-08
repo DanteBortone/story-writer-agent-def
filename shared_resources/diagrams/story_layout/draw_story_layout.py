@@ -64,6 +64,7 @@ ROWS = [
     (3, "README.md", STORY, "what is in the story, and where"),
     (3, "manuscript/known.md", STORY, "one file: Git holds every version of it"),
     (3, "findings_register.md", MACHINE, "this round's audits, merged; the next round replaces it"),
+    (3, "decisions/author_decisions.md", STORY, "the author's rulings; the editor writes two of its four tables"),
     (3, "world_rules/", STORY, "one folder per auditor, five of them"),
     (4, "CLAUDE.md", STORY, "imports the four rule layers, holds nothing itself"),
     (4, "THIS_AGENTS_RULES.md", STORY, "empty: this agent's own to write"),
@@ -98,6 +99,7 @@ CONTAINER = [
     ("/work/story_sources/<its own>/", "read-write: the one source it maintains", STORY),
     ("/work/<its own folder>/", "read-write: its notes, its scratch, its inbox", STORY),
     ("/work/inbox/<each agent>/", "read-write, the editor alone: where a brief is handed on", STORY),
+    ("/work/decisions/", "read-write for the editor alone: the author's rulings", STORY),
     ("/claude_home", "read-write: its own sign-in and transcripts", MACHINE),
 ]
 

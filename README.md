@@ -10,6 +10,7 @@ shared_resources/     what every agent of this domain reads or runs
   audit_workflow.md     what a round is, from the commit it starts at to the writer's reply
   findings_register_template.md   the shape of the merged note list
   run_round.py          starts one container per auditor and waits for them
+  test_binds.py         checks what each container is given, and in which mode
   merge_audits.py       collects their audits into the register, with its own checks
   check_manuscript.py   checks the manuscript the writer returns, with its own checks
   commit_round.py       commits each agent's folder after a round, with its own checks

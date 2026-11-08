@@ -7,7 +7,10 @@
 it committed, as you.
 
 The author edits anywhere: the manuscript, any of the five documents, the marks in
-either, `author_decisions.md`. An agent's commit carries one agent's folder and is
+either, `decisions/author_decisions.md`. That last one is also the one file an agent may
+write, the editor, in two of its four tables; `decisions/` is in no agent's folder, so
+this carries it, and each row the editor wrote names itself in the row (`EDI-W04`).
+An agent's commit carries one agent's folder and is
 authored by that agent (`commit_round.py`); this carries what the author changed and is
 authored by the author, which is what lets a check tell a mark the author removed from a
 mark an agent dropped.

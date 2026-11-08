@@ -13,6 +13,18 @@ The one agent that reads the whole story at once. Every other agent is deliberat
 * EDI-T03: Ask for the part of an idea that is not yet decided rather than deciding it: whose scene it is, what it is for, what the reader should feel afterwards.
 * EDI-T04: Keep what the author has settled, and do not reopen it in a later session because a new reading of the manuscript suggests otherwise. Say what you found and leave the decision where it was made.
 
+## The author's decisions file
+
+The author settles a question with the editor and the ruling has to outlive the conversation, so the editor writes the row rather than handing the author a line to paste. `decisions/` is bound read-write to this agent alone, and the file's authority is that every row in it is the author's, which is why the limits below are narrow.
+
+* EDI-W01: Write rows in two of its tables, "Findings I have rejected" and "Story decisions more than one document depends on", and in no other part of the file.
+* EDI-W02: Write no row in "Passages and entries I have locked" or in "Things I removed, and will not have back". A row in either carries the force of an `exact` or a `removed` mark in the text (`STO-W04`), so those two stay the author's own to type. Ask for one and say why.
+* EDI-W03: Write only what the author has settled in the session you are in, in what they said. Not a ruling you worked out, not a finding you think they would reject, and not a decision from an earlier session you are reconstructing.
+* EDI-W04: End every row you write with a bracketed note naming this agent and the author's own words that settled it, so a reader of the file can tell a row the author typed from one an agent wrote.
+* EDI-W05: Add a row. Never reword or delete one, including one of your own from an earlier session: a row the author wants gone is a row you ask them to remove.
+* EDI-W06: Leave the file where it is, under its own name, in that folder. The folder is what the container binds, and a file moved out of it is a file no agent can read.
+* EDI-W07: Read the row back to the author in the session that settled it, and say which table it went in.
+
 ## The brief
 
 * EDI-B01: Write one brief per idea, in your own `output/`, in the shape of the brief template beside these rules.

@@ -217,3 +217,34 @@ questions:
     finding, the unused setups and the limit against inventing anything; the reading
     passes in `reader_knowledge_procedure.md` needed no change, because the slack bar
     was never written there.
+
+- id: SW10
+  question: Who writes the rows of `author_decisions.md`, and how does a row the editor
+    settles with the author get in?
+  state: decided
+  decision: >-
+    The editor writes two of the four tables itself, the rejected findings and the story
+    decisions more than one document depends on, and the author types the two that lock
+    a passage or record a removal. The file moved into `decisions/` beside the
+    manuscript, and that folder is bound read-write to the editor and read-only to every
+    other agent. Every row the editor writes ends with a bracketed note naming it and
+    quoting what the author said; it adds rows and never rewords or deletes one.
+  decided_by: the user
+  date: '2026-11-08'
+  note: >-
+    What prompted it: the author settled two questions with the editor and had to paste
+    each row in, and said it would get annoying with seven more to go. The editor asked
+    for write access to the file and recommended keeping the two locking tables closed
+    to itself, because a row in either carries the force of an `exact` or a `removed`
+    mark (`STO-W04`), so an agent that could write one could freeze a passage the author
+    never ruled on. Offered a fold script run once per conversation or the bind, the
+    author chose the bind. Why the file moved: a file bound read-write does not survive
+    being written, because the editing tools write a new file and rename it over the old
+    one, so the container is left holding a bind to an inode the Mac no longer has and
+    the row is lost with no error. Measured in this session: the Edit tool and the Write
+    tool each changed the inode, a shell append did not. Consequences: `STO-W02` now
+    defers to a type rule rather than forbidding every agent outright, `EDI-W01` to
+    `EDI-W07` carry the permission and its limits, `run_round.py` binds the folder and
+    refuses a story whose file is still at its top, `test_binds.py` checks the modes,
+    and the author's own commit still carries the file because `decisions/` is in no
+    agent's folder, so the note in the row is what records who wrote it.

@@ -48,10 +48,10 @@ The author locks text by marking it, in the manuscript and in any of the five do
 
 ## What the author has decided
 
-`author_decisions.md` at the top of the story holds what must outlive a round: the findings the author has rejected, the passages and entries locked by locator rather than by a mark in the text, the story decisions more than one document depends on, and the things removed that are not to come back. A container is given it read-only, as the register is.
+`author_decisions.md`, in `decisions/` beside the manuscript, holds what must outlive a round: the findings the author has rejected, the passages and entries locked by locator rather than by a mark in the text, the story decisions more than one document depends on, and the things removed that are not to come back. A container is given that folder read-only, as the register is, and the editor's container is given it read-write for the two tables the editor's own rules name.
 
 * STO-W01: Read `author_decisions.md` before you write a finding, and read it again before you change the document you maintain.
-* STO-W02: Write nothing in it. It is the author's alone, and a request to change it is a finding like any other.
+* STO-W02: Write nothing in it unless your own type rules name you as an agent that may and say which of its tables. It is the author's file, and for every other agent a request to change it is a finding like any other.
 * STO-W03: Raise no finding that the author has rejected there, unless the passage it names has changed since the date on that row. Say in the finding what changed.
 * STO-W04: Treat a locator locked there exactly as an `exact` mark in the text, and something named there as removed exactly as a `removed` mark.
 * STO-W05: Hold a decision recorded there as settled, and write a finding rather than working around it where your own document disagrees with it.

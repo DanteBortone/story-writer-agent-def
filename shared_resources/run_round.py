@@ -43,6 +43,9 @@ import merge_audits  # noqa: E402
 
 HERE = pathlib.Path(__file__).resolve().parents[1]     # the domain repository
 WORKDIR = "/work"
+# The folder holding the author's decisions, beside the manuscript. It is a folder and
+# not a file at the top of the story because the editor writes it: see `binds`.
+DECISIONS = "decisions"
 # What an auditor may call. `dontAsk` denies a call this list does not cover rather
 # than asking, and nobody is watching to answer: an auditor that cannot write is an
 # auditor that reports nothing.
@@ -125,18 +128,30 @@ def binds(story, name):
         rows.append((story / other / "output", f"{WORKDIR}/story_sources/{other}", mode))
     # What this type carries for every story, beside its rules: a procedure it follows,
     # read-only, and the one document it keeps across stories, which it writes. Both are
-    # folders rather than files, because the guard marks a writable bind by the file it
-    # finds inside it and a bind of one file has no inside.
+    # folders rather than files, for the reason the author's decisions are in a folder
+    # too: a file bound read-write does not survive being written.
     for carried in sorted(d for d in (HERE / name).iterdir()
                           if d.is_dir() and d.name != "rules"):
         mode = "rw" if carried.name == "general" else "ro"
         rows.append((carried, f"{WORKDIR}/{carried.name}", mode))
     for carried in sorted((HERE / name).glob("*.md")):
         rows.append((carried, f"{WORKDIR}/{carried.name}", "ro"))
-    for name_ in ("findings_register.md", "author_decisions.md", "author_locks.md"):
+    for name_ in ("findings_register.md", "author_locks.md"):
         beside = story / name_
         if beside.is_file():
             rows.append((beside, f"{WORKDIR}/{name_}", "ro"))
+    # The author's decisions, read-only to every agent and read-write to the editor,
+    # which writes two of the four tables from what the author settles with it
+    # (`EDI-W01`). The folder is what makes that possible. A file bound read-write is
+    # replaced by the first write, because the editing tools write a new file and rename
+    # it over the old one, and the container is then left holding a bind to an inode the
+    # Mac no longer has: the write succeeds, the agent reports the row as written, and
+    # the author never sees it. A folder bind has no such trap, and the guard marks it
+    # the way it marks every other writable folder.
+    decisions = story / DECISIONS
+    if decisions.is_dir():
+        rows.append((decisions, f"{WORKDIR}/{DECISIONS}",
+                     "rw" if name == "editor" else "ro"))
     # The editor is the one agent that hands work to the others, and an inbox is the
     # channel for it: it writes there and nowhere else in another agent's folder.
     if name == "editor":
@@ -158,6 +173,25 @@ def mark(rows):
             marker = src / ".allow_agent_work"
             if not marker.exists():
                 marker.touch()
+
+
+def decisions_in_place(story):
+    """Stop while the author's decisions are still a file at the top of the story.
+
+    The file moved into `decisions/` so that the editor can write two of its tables, and
+    every agent now reads it at that path. A story left half moved would give the five
+    auditors nothing to read and the editor nothing to write, so the move is asked for
+    here, once, with the command that makes it."""
+    old = story / "author_decisions.md"
+    if (story / DECISIONS / "author_decisions.md").is_file():
+        return
+    if not old.is_file():
+        return
+    fail(f"{old.name} is still at the top of the story, and every agent now reads it in "
+         f"{DECISIONS}/. Move it, which Git follows as a rename, and commit it with your "
+         f"own next commit:\n"
+         f"  cd {story}\n"
+         f"  mkdir -p {DECISIONS} && git mv author_decisions.md {DECISIONS}/")
 
 
 def committed(story, blocking=True, allow=False):
@@ -335,6 +369,7 @@ def main(argv=None):
              f"the Meta-Agent's clone beside this domain")
 
     if not a.show:
+        decisions_in_place(story)
         committed(story, blocking=not (a.talk or a.remote), allow=a.uncommitted)
 
     # `--print` prints and starts nothing, including here: a session the author would

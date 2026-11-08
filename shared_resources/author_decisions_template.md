@@ -1,6 +1,8 @@
 # The author's decisions
 
-The template for `author_decisions.md`, which sits at the top of a story. Copy it there, delete the example rows, and fill it in. Only the author writes this file; every agent reads it, and a container is given it read-only.
+The template for `author_decisions.md`, which sits in `decisions/` beside the manuscript. Copy it there, delete the example rows, and fill it in. Every agent reads it, and the folder is what a container is given: read-only to every agent but the editor.
+
+The editor may add rows to two of the four tables, the findings you have rejected and the story decisions more than one document depends on, from what you settle with it in a session. Each row it writes ends with a bracketed note naming it and quoting what you said, so you can tell its rows from your own. The two tables that lock a passage or record a removal carry the force of a mark in the text, so those stay yours to type, and no other agent writes any part of the file.
 
 It holds what must outlive a round. The findings register is replaced every round, so a ruling written only there is a ruling the next round never sees.
 
