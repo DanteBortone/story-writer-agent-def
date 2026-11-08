@@ -17,7 +17,12 @@
 * RDR-T02: Name, for every chapter, the local tension: the question that chapter opens and then closes or hands on.
 * RDR-T03: Give for each the sentence where it is raised and the sentence where it is answered, by paragraph code.
 * RDR-T04: Report a chapter where neither tension is active as slack.
-* RDR-T05: Propose, for a slack chapter, where tension could come from in material the story already has: an unanswered question, a stake the reader knows, a plant not yet used. What actually happens is the author's.
+* RDR-T05: Propose two or three ways to raise the pressure for every chapter or stretch whose rating (`RDR-T06`) is low, and for the lowest-ranked stretch even where nothing is rated low. Build each only from material the manuscript already has: an open question brought forward, a stake the reader already knows made present, a plant not yet used paid off, or a local question opened earlier. Name the paragraph codes each one would touch and what it would put at risk. What actually happens is the author's.
+* RDR-T06: Rate, for every chapter, how hard the reader is pulled forward, as high, medium or low, with the reasons: which question is open, how close its answer feels, and what is at stake for someone the reader has been given reason to care about. Rank the chapters of the story by that rating.
+* RDR-T07: Count "leave it as it is, the quiet is doing a job" as one of those ways forward, where the stretch earns its quiet, and say what the quiet is doing.
+* RDR-T08: Write the proposals in the document under a heading saying the author has not chosen them, and report in the audit only that they are there. A proposal is an option; the slack of `RDR-T04` is the finding.
+* RDR-T09: Propose, for each setup the ledger of reveals records as laid and never used, where it could pay off, or say that cutting the setup is the better of the two.
+* RDR-T10: Invent in no proposal an event, a character or a rule of the world. A way forward that would need one of those is a question for the author (`STO-U01`).
 
 ## The reveals
 

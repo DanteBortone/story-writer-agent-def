@@ -191,3 +191,29 @@ questions:
     document, superseding the lock, which has nothing left to protect; the type rules
     that told an auditor to commit in its own commit say the same thing through the
     message file; the round is closed by running the script, which the workflow says.
+
+- id: SW9
+  question: When does the reader mind map auditor propose ways to raise the tension?
+  state: decided
+  decision: >-
+    Wherever the pressure is low, not only where no tension is active at all. The
+    auditor rates every chapter high, medium or low for how hard the reader is pulled
+    forward, ranks the chapters by that rating, and proposes two or three ways forward
+    for every low or lowest-ranked stretch, built only from material the manuscript
+    already has. The proposals are options under a heading that says the author has not
+    chosen them, and the audit reports only that they are there. A chapter with neither
+    tension active stays a finding.
+  decided_by: the user
+  date: '2026-11-08'
+  note: >-
+    What prompted it: the reader map's first round for "Known" mapped the tension in all
+    22 chapters and proposed nothing, because the rule counted a chapter as slack only
+    where neither its global nor its local tension was active, and no chapter of a
+    working draft meets that bar. The author's request was to find where the story lacks
+    tension and think up where to add more, and lacking means low rather than absent.
+    The editor reported it and the author approved the change. Consequences: `RDR-T05`
+    now covers a low rating rather than a slack chapter alone, `RDR-T06` to `RDR-T10`
+    carry the rating, the leave-it-alone option, the separation of a proposal from a
+    finding, the unused setups and the limit against inventing anything; the reading
+    passes in `reader_knowledge_procedure.md` needed no change, because the slack bar
+    was never written there.
