@@ -192,9 +192,12 @@ def main(argv=None):
             fail(f"{a.only} is not one of {', '.join(names)}")
         names = [a.only]
 
-    if a.talk and a.only:
-        cmd = command(story, a.only, "", a.image, talk=True)
-        print(f"starting {a.only}: type to it, and /exit when you are done")
+    if (a.talk or a.remote) and a.only:
+        cmd = command(story, a.only, "", a.image, talk=a.talk,
+                      remote=a.remote if a.remote else None)
+        where = ("in this terminal, and on claude.ai as "
+                 f"{a.remote}{a.only}" if a.remote else "in this terminal")
+        print(f"starting {a.only} {where}: type to it, and /exit when you are done")
         try:
             os.execvp(cmd[0], cmd)    # its terminal becomes this one
         except FileNotFoundError:
@@ -205,8 +208,11 @@ def main(argv=None):
         for name in names:
             cmd = command(story, name, "", a.image,
                           remote=a.remote if a.remote else None, talk=a.talk)
+            # One line, however long: a command broken over several lines does not
+            # survive being pasted, and these are meant to be pasted into a terminal
+            # each.
             print(f"\n# {name}, in a terminal of its own\n"
-                  + " \\\n  ".join(shlex.quote(c) for c in cmd))
+                  + " ".join(shlex.quote(c) for c in cmd))
         return 0
 
     token = ""
