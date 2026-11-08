@@ -204,7 +204,12 @@ def main(argv=None):
     ap.add_argument("story", help="the story's folder, which holds manuscript/")
     ap.add_argument("--print", dest="show", action="store_true",
                     help="print each container's command and start nothing")
-    ap.add_argument("--only", help="run the one auditor of this name")
+    ap.add_argument("--only", action="append", metavar="NAME",
+                    help="run this agent rather than every auditor; repeat it to name "
+                         "several, which run together and are merged once")
+    ap.add_argument("--skip", action="append", default=[], metavar="NAME",
+                    help="leave this agent out, which is how a round runs without an "
+                         "auditor whose document is not ready; repeat it for several")
     ap.add_argument("--setup-token", action="store_true", dest="setup_token",
                     help="make the sign-in token the unattended runs use, in a "
                          "container, and write it where they look for it")
@@ -227,19 +232,28 @@ def main(argv=None):
     root = story.parent.parent
     names = agents(story) if (a.remote or a.talk) else auditors(story)
     if a.only:
-        if a.only not in names:
-            fail(f"{a.only} is not one of {', '.join(names)}")
-        names = [a.only]
+        unknown = [n for n in a.only if n not in names]
+        if unknown:
+            fail(f"{', '.join(unknown)} is not one of {', '.join(names)}")
+        names = [n for n in names if n in a.only]
+    if a.skip:
+        unknown = [n for n in a.skip if n not in agents(story)]
+        if unknown:
+            fail(f"{', '.join(unknown)} is not an agent of this story")
+        names = [n for n in names if n not in a.skip]
+    if not names:
+        fail("every agent was left out, so there is nothing to run")
 
     if a.setup_token:
         return setup_token(story.parent.parent, a.image)
 
-    if (a.talk or a.remote) and a.only:
-        cmd = command(story, a.only, "", a.image, talk=a.talk,
+    if (a.talk or a.remote) and len(names) == 1:
+        one = names[0]
+        cmd = command(story, one, "", a.image, talk=a.talk,
                       remote=a.remote if a.remote else None)
         where = ("in this terminal, and on claude.ai as "
-                 f"{a.remote}{a.only}" if a.remote else "in this terminal")
-        print(f"starting {a.only} {where}: type to it, and /exit when you are done")
+                 f"{a.remote}{one}" if a.remote else "in this terminal")
+        print(f"starting {one} {where}: type to it, and /exit when you are done")
         try:
             os.execvp(cmd[0], cmd)    # its terminal becomes this one
         except FileNotFoundError:

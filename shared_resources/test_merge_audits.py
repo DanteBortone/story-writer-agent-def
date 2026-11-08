@@ -48,10 +48,13 @@ def expect(cond, what):
 def build(root):
     story = root / "known"
     (story / "manuscript").mkdir(parents=True)
-    (story / "agent_registry.yaml").write_text("agents: {}\n")
+    (story / "editor" / "output").mkdir(parents=True)   # keeps no document of its own
     for name, rows in AUDITS.items():
         out = story / name / "output"
         out.mkdir(parents=True)
+        # the document that makes this agent an auditor: an agent without one audits
+        # nothing and is left out of the register's roll call
+        (out / f"{name}.md").write_text(f"# {name}\n")
         if not rows:
             continue
         lines = ["# What I found", "",
@@ -94,8 +97,14 @@ def main():
                "blocking and ordinary survive the merge")
         expect("reader_mind_map" in text and "wrote no audit" in text,
                "an auditor that wrote nothing is named, rather than passing unnoticed")
+        expect("editor" not in text,
+               "an agent that keeps no document audits nothing, so it is not reported "
+               "as missing from the round")
         expect(all(r.endswith("PROPOSED |") for r in rows),
                "every finding starts at PROPOSED")
+        expect(not (story / "agent_registry.yaml").exists(),
+               "the story it merged holds no registry, which is the layout the domain "
+               "has now")
 
         malformed = story / "style" / "output" / "style_audit.md"
         malformed.write_text("I found nothing worth reporting.\n")

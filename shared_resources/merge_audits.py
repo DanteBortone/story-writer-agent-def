@@ -54,6 +54,10 @@ def findings(story):
     """One list of findings, each knowing the auditor whose folder it was read from."""
     collected, unreadable = [], []
     for folder in sorted(d for d in story.iterdir() if (d / "output").is_dir()):
+        # An agent that keeps no document of its own name audits nothing, so it is not
+        # missing from a round: the editor is the one such agent today.
+        if not (folder / "output" / f"{folder.name}.md").is_file():
+            continue
         path = folder / "output" / f"{folder.name}_audit.md"
         if not path.is_file():
             unreadable.append((folder.name, "wrote no audit this round"))
@@ -123,8 +127,8 @@ def main(argv=None):
     ap.add_argument("-o", "--out", help="where to write it (default: in the story)")
     a = ap.parse_args(argv)
     story = pathlib.Path(a.story).resolve()
-    if not (story / "agent_registry.yaml").is_file():
-        sys.exit(f"merge_audits: {story} holds no agent_registry.yaml, so it is not a story")
+    if not (story / "manuscript").is_dir():
+        sys.exit(f"merge_audits: {story} holds no manuscript/, so it is not a story folder")
 
     collected, unreadable = findings(story)
     out = pathlib.Path(a.out) if a.out else story / "findings_register.md"

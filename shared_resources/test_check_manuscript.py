@@ -54,7 +54,6 @@ def run(after, register=REGISTER):
     with tempfile.TemporaryDirectory() as td:
         story = pathlib.Path(td) / "known"
         (story / "manuscript").mkdir(parents=True)
-        (story / "agent_registry.yaml").write_text("agents: {}\n")
         (story / "manuscript" / "known.md").write_text(BEFORE)
         (story / "findings_register.md").write_text(register)
         returned = pathlib.Path(td) / "returned.md"
