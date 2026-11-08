@@ -30,4 +30,4 @@ A round runs the auditors, which are the agents whose folder holds a document of
 python3 shared_resources/run_round.py ../stories/known --print
 ```
 
-Three ways to run the auditors, all from the same script: with no flag it starts every auditor unattended and merges their audits; `--only NAME` runs one; `--remote` prints one command per auditor for a session you drive yourself, from a terminal, a browser or a phone. A session you drive signs in from its own Claude home, because Claude Code refuses Remote Control to a session a setup token authenticated.
+Four ways to run an agent, all from the same script: with no flag it starts every auditor unattended and merges their audits; `--only NAME` runs one; `--talk` is a session you type into, which starts there and then when `--only` names one agent; `--remote` is a session you also reach from a browser or a phone. A session you sit with signs in from its own Claude home, because Claude Code refuses Remote Control to a session a setup token authenticated.
