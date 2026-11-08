@@ -115,6 +115,54 @@ def main():
         expect(len([l for l in text.splitlines() if l.startswith("| F-")]) == 4,
                "and the other four auditors' findings still come through")
 
+    # The four shapes the auditors actually wrote, which the merge reads by header.
+    SHAPES = {
+        "world_rules": ("| Paragraph | Quote | Requirement | What is wrong | "
+                        "Change proposed | Weight |\n"
+                        "| --- | --- | --- | --- | --- | --- |\n"
+                        "| C01-P044 | \"the door held\" | WR-07 | A sealed door. | "
+                        "Let the lock fail. | blocking |\n"),
+        "style": ("| # | Paragraph | Quote | Requirement | What is wrong | "
+                  "Proposed change | Rank |\n"
+                  "| --- | --- | --- | --- | --- | --- | --- |\n"
+                  "| 1 | C02-P003 | \"in a sense\" | ST-03 | Hedged. | Cut it. | "
+                  "ordinary |\n"),
+        "story_sequence": ("| Paragraph | Quote | Requirement | "
+                           "What is wrong, and the change proposed | Weight |\n"
+                           "| --- | --- | --- | --- | --- |\n"
+                           "| C17-P001 | \"three months\" | SEQ-12 | Too early; move "
+                           "it after the fire. | blocking |\n"),
+        "plot_themes_characters": ("| Heading nobody knows | Another |\n"
+                                   "| --- | --- |\n| a | b |\n"),
+    }
+    with tempfile.TemporaryDirectory() as td:
+        story = pathlib.Path(td) / "known"
+        (story / "manuscript").mkdir(parents=True)
+        for name, table in SHAPES.items():
+            out = story / name / "output"
+            out.mkdir(parents=True)
+            (out / f"{name}.md").write_text(f"# {name}\n")
+            (out / f"{name}_audit.md").write_text("# what I found\n\n" + table)
+        out = pathlib.Path(td) / "register.md"
+        M.main([str(story), "-o", str(out)])
+        text = out.read_text()
+        rows = [l for l in text.splitlines() if l.startswith("| F-")]
+
+        print("\nthe four table shapes the auditors wrote")
+        expect(len(rows) == 3, f"one finding from each readable audit: {len(rows)}")
+        expect(all("C0" in r or "C1" in r for r in rows),
+               "every row carries a paragraph code, not a row number")
+        expect("| 1 |" not in text.replace("| F-001 |", ""),
+               "a leading number column is dropped rather than read as the paragraph")
+        expect(len([r for r in rows if "blocking" in r]) == 2,
+               "a weight written under Rank or Weight survives, so blocking stays blocking")
+        expect(any("move it after the fire" in r for r in rows),
+               "a column holding what is wrong and the change together is kept whole")
+        expect("plot_themes_characters" in text and "header this does not know" in text,
+               "an audit whose header cannot be read is reported, not guessed at")
+        expect(not any("Requirement" in r for r in rows),
+               "a header row is never read as a finding")
+
     print(f"\n{failed} expectation(s) failed")
     return 1 if failed else 0
 

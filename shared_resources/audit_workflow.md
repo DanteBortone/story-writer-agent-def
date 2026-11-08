@@ -20,8 +20,14 @@ One pass of the five auditors over one state of the manuscript, from the commit 
 ## Writing the notes
 
 * RND-N01: Write every finding into `output/<your folder's name>_audit.md` in your own folder, one finding per row, in the order the passages come in the manuscript.
-* RND-N02: Give each finding a number of its own within your notes, so that the merge can refer to it.
-* RND-N03: Write each finding as one row of a table whose columns are, in this order: the paragraph code, a quote of at most two lines, the requirement it breaks, what is wrong, the change you propose, and `blocking` or `ordinary`. The merge reads that table and nothing else in the file.
+* RND-N02: Add no column of your own to that table, and no row number: the merge numbers every finding when it collects them.
+* RND-N03: Write each finding as one row of a table under this header, copied as it stands. The merge reads the header rather than counting columns, so a column you add or rename it does not know stops your whole audit being read.
+
+```text
+| Paragraph | Quote | Requirement | What is wrong | Change proposed | Weight |
+| --- | --- | --- | --- | --- | --- |
+```
+
 * RND-N04: Propose a change that is as small as the fault allows, and say what must not change with it.
 * RND-N05: Write `blocking` in the last column where leaving the finding makes the story contradict itself, and `ordinary` otherwise. Nothing else ranks a finding.
 * RND-N06: Write no finding you cannot locate in the manuscript.

@@ -30,24 +30,83 @@ RULE = "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"
 NUMBERS = re.compile(r"\d+")
 
 
-def rows_of(text):
-    """Every data row of every Markdown table in the file, as lists of cells. A heading,
-    a sentence or a note between tables is skipped, so an auditor may explain itself
-    around its table without the explanation reaching the register."""
-    found = []
+# What a column may be called. An auditor writes its own table, and four of them wrote
+# four shapes: a leading number column, "Rank" for the weight, "Change proposed" either
+# way round, and one that put what is wrong and the change into a single column. The
+# merge reads the header rather than counting positions, because a row read by position
+# puts the row number where the paragraph code should be and nothing says so.
+HEADINGS = {
+    "paragraph": "paragraph", "paragraph code": "paragraph", "locator": "paragraph",
+    "quote": "quote", "locator and quote": "quote",
+    "requirement": "requirement", "rule": "requirement", "requirement broken": "requirement",
+    "what is wrong": "wrong", "issue": "wrong", "problem": "wrong",
+    "what is wrong, and the change proposed": "wrong",
+    "issue and recommended direction": "wrong",
+    "proposed change": "proposed", "change proposed": "proposed",
+    "proposed": "proposed", "proposed fix": "proposed", "suggested fix": "proposed",
+    "weight": "weight", "rank": "weight", "severity": "weight",
+    "#": None, "no": None, "n": None, "finding": None,      # a number column, dropped
+}
+NEEDED = ("paragraph", "wrong")
+
+
+def table_cells(line):
+    """One Markdown table row as its cells, or None where the line is not one."""
+    line = line.strip()
+    if not line.startswith("|"):
+        return None
+    cells = [c.strip() for c in line.strip("|").split("|")]
+    if not any(cells) or all(set(c) <= set("-: ") for c in cells):
+        return None                                   # a blank row, or a header's rule
+    return cells
+
+
+def header_map(cells):
+    """What each column of a header row holds, by the name written above it. None where
+    the header names something this does not know, which is reported rather than
+    guessed at."""
+    mapped, seen = [], set()
+    for cell in cells:
+        key = HEADINGS.get(cell.strip().lower().rstrip(":"), False)
+        if key is False:
+            return None
+        mapped.append(key)
+        if key:
+            seen.add(key)
+    return mapped if all(n in seen for n in NEEDED) else None
+
+
+def findings_in(text):
+    """The findings one audit holds, read by its own header, and why where none are.
+
+    An audit may hold several tables, and anything between them is skipped, so an
+    auditor may explain itself around its table without the explanation reaching the
+    register.
+    """
+    found, mapped, saw_table = [], None, False
     for line in text.splitlines():
-        line = line.strip()
-        if not line.startswith("|"):
+        cells = table_cells(line)
+        if cells is None:
             continue
-        cells = [c.strip() for c in line.strip("|").split("|")]
-        if not any(cells):
+        saw_table = True
+        header = header_map(cells)
+        if header:
+            mapped = header
             continue
-        if all(set(c) <= set("-: ") for c in cells):      # the rule under a header
-            continue
-        if cells[0].lower() in ("paragraph", "paragraph code", "locator"):
-            continue
-        found.append(cells)
-    return found
+        if mapped is None:
+            continue                       # rows before any header this can read
+        finding = {k: "" for k in COLUMNS}
+        for key, cell in zip(mapped, cells):
+            if key and not finding[key]:
+                finding[key] = cell
+        if finding["paragraph"]:
+            found.append(finding)
+    if found:
+        return found, None
+    if not saw_table:
+        return [], "holds no table row"
+    return [], ("holds a table whose header this does not know: name the columns as the "
+                "round's workflow gives them")
 
 
 def findings(story):
@@ -62,14 +121,11 @@ def findings(story):
         if not path.is_file():
             unreadable.append((folder.name, "wrote no audit this round"))
             continue
-        rows = rows_of(path.read_text())
-        if not rows:
-            unreadable.append((folder.name, f"{path.name} holds no table row"))
+        found, why = findings_in(path.read_text())
+        if why:
+            unreadable.append((folder.name, f"{path.name} {why}"))
             continue
-        for cells in rows:
-            if len(cells) < len(COLUMNS):
-                cells = cells + [""] * (len(COLUMNS) - len(cells))
-            finding = dict(zip(COLUMNS, cells[:len(COLUMNS)]))
+        for finding in found:
             finding["auditor"] = folder.name
             collected.append(finding)
     return collected, unreadable
