@@ -164,12 +164,50 @@ def command(story, name, token, image, write_markers=True, remote=None, talk=Fal
     return cmd
 
 
+def setup_token(root, image):
+    """Make the token in a container and write it where a round looks for it.
+
+    `claude setup-token` is Claude Code's own command, and Claude Code is in the image
+    rather than on the Mac. The guard refuses to start unless the working folder is a
+    read-write mount carrying the marker, so this gives it a throwaway one and a home of
+    its own: the token is the account's, and nothing of an agent's should be touched to
+    make it.
+    """
+    work = root / "system" / "scratch" / "token_work"
+    home = root / "system" / "homes" / "_token"
+    for folder in (work, home):
+        folder.mkdir(parents=True, exist_ok=True)
+    (work / ".allow_agent_work").touch()
+    cmd = ["docker", "run", "--rm", "-it",
+           "-v", f"{home}:/claude_home:rw", "-v", f"{work}:/work:rw",
+           "--env", "AGENT_WORKDIR=/work", "-w", "/work", image, "setup-token"]
+    print("opening the sign-in: follow what it prints, then copy the token it gives you")
+    try:
+        subprocess.run(cmd, check=False)
+    except FileNotFoundError:
+        fail("docker is not on PATH: start Docker Desktop, or run this on the host "
+             "rather than inside a container")
+    token = input("\npaste the token here, then press return: ").strip()
+    if len(token) < 20:
+        fail(f"that is {len(token)} characters, which is not a token; nothing written")
+    path = root / "system" / "story_token"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(token + "\n")
+    path.chmod(0o600)
+    print(f"written to {path}, {len(token)} characters, readable only by you")
+    print("it covers every agent's unattended runs, and lasts about a year")
+    return 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("story", help="the story's folder, which holds manuscript/")
     ap.add_argument("--print", dest="show", action="store_true",
                     help="print each container's command and start nothing")
     ap.add_argument("--only", help="run the one auditor of this name")
+    ap.add_argument("--setup-token", action="store_true", dest="setup_token",
+                    help="make the sign-in token the unattended runs use, in a "
+                         "container, and write it where they look for it")
     ap.add_argument("--talk", action="store_true",
                     help="a session you type into: with --only it starts there and then, "
                          "and without one it prints a command per agent, since each "
@@ -192,6 +230,9 @@ def main(argv=None):
         if a.only not in names:
             fail(f"{a.only} is not one of {', '.join(names)}")
         names = [a.only]
+
+    if a.setup_token:
+        return setup_token(story.parent.parent, a.image)
 
     if (a.talk or a.remote) and a.only:
         cmd = command(story, a.only, "", a.image, talk=a.talk,
