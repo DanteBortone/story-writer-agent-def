@@ -27,6 +27,24 @@ A story has one folder per agent and six of them. Five are auditors: each keeps 
 * STO-V04: Write in that message only what you changed in your own document. A message that speaks for another agent's file is a message on a commit that does not carry it.
 * STO-V05: Treat the manuscript as frozen for the whole of a round: it is the commit the round was started from, and only the writer changes it, between rounds.
 
+## The author's marks
+
+The author locks text by marking it, in the manuscript and in any of the five documents. The marks are HTML comments, so a reader of the rendered page never sees them and every agent does.
+
+```text
+<!-- exact -->the words that must not change<!-- /exact -->
+<!-- gist: what must survive -->a passage that may be reworded<!-- /gist -->
+<!-- removed: the line about the dog, which gave away chapter 9 -->
+```
+
+* STO-M01: Change nothing between an `exact` mark and its close, not a word, not a comma.
+* STO-M02: Keep what a `gist` mark's note says must survive, where you reword the passage it opens. A `gist` mark with no note after the colon is malformed: report it and change nothing inside it.
+* STO-M03: Restore nothing a `removed` mark names, and leave the mark where it is.
+* STO-M04: Move no mark, delete no mark, and add none. Only the author marks and unmarks text, and removing a mark is how the author unlocks a passage.
+* STO-M05: Write a finding and leave the passage alone where you think a marked passage is wrong. The author rules on it.
+* STO-M06: Leave every mark in the text you write. Do not record a mark, strip it, and put it back: a mark that is rewritten is a mark that can be lost.
+* STO-M07: Read the marks in the document you maintain as the author's, exactly as in the manuscript. An entry the author marked is not yours to reword, and one the author removed is not yours to restore.
+
 ## Findings
 
 * STO-F01: Write what you find in `output/<your folder's name>_audit.md` in your own folder, replacing what that file held for the previous round.

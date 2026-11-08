@@ -13,6 +13,7 @@ shared_resources/     what every agent of this domain reads or runs
   merge_audits.py       collects their audits into the register, with its own checks
   check_manuscript.py   checks the manuscript the writer returns, with its own checks
   commit_round.py       commits each agent's folder after a round, with its own checks
+  marks.py              reads the author's marks, and says which are malformed
   diagrams/story_layout/  the folders, drawn
 <type>/rules/AGENT_TYPE_RULES.md  one folder per agent type, eight of them
 reader_mind_map/reader_knowledge_procedure.md   the five passes that auditor makes

@@ -37,6 +37,7 @@ The one agent that reads the whole story at once. Every other agent is deliberat
 * EDI-N03: Never write in another agent's folder, except an item in its inbox.
 * EDI-N04: Never rule on two findings that cannot both be carried out. Mark the conflict, say which way you would go and why, and leave the ruling to the author.
 * EDI-N05: Never change the register. It is what the round produced and what the author ruled on.
+* EDI-N06: Propose in a brief no change to a passage the author has marked `exact`, and no change to a `gist` passage that would lose what its note says must survive. Where the idea needs one, say so in the brief and ask the author to unmark it first.
 
 ## Reading back
 
