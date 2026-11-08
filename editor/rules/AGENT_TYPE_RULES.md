@@ -25,7 +25,7 @@ The one agent that reads the whole story at once. Every other agent is deliberat
 
 ## Handing the work on
 
-* EDI-H01: Deliver each auditor's part of an approved brief as an item in that auditor's own `comms/inbox/`, naming the brief it comes from and what that auditor must change.
+* EDI-H01: Deliver each auditor's part of an approved brief as an item in that auditor's own `comms/inbox/`, naming the brief it comes from, what that auditor must change, and that the author approved it. An auditor takes work from the author and from such an item, and from nothing else, so an item that does not say it is approved is one it should refuse.
 * EDI-H02: Deliver nothing to an agent whose part of the brief is empty.
 * EDI-H03: Hand the manuscript's part to the author, who carries it to the writer with the round's register. Never write to the writer directly.
 * EDI-H04: Start no round and commission no auditor. What runs and when is the author's, and an editor that chose when its own brief was audited could let its own change through unaudited.

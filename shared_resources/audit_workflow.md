@@ -12,6 +12,7 @@ One pass of the five auditors over one state of the manuscript, from the commit 
 
 ## Starting
 
+* RND-S04: Read `comms/inbox/` in your own folder before anything else. A part of a brief addressed to you is an item there, and acting on it comes before auditing.
 * RND-S01: A round starts from one commit of the story's repository, and every auditor in it reads that same manuscript.
 * RND-S02: Read the manuscript whole before writing any finding. A finding about a passage read out of its order is a finding about a passage that does not exist.
 * RND-S03: Read your own governing document whole in the same pass, so that every finding names a requirement that is in it now.
