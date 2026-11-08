@@ -41,10 +41,13 @@ WORKDIR = "/work"
 # than asking, and nobody is watching to answer: an auditor that cannot write is an
 # auditor that reports nothing.
 TOOLS = "Read,Write,Edit,Glob,Grep,LS,TodoWrite"
-PROMPT = ("Audit the manuscript at ../manuscript/ against the document you maintain, "
-          "following your own rules and ../shared_resources/audit_workflow.md, and "
-          "write what you find into output/{name}_audit.md in the table that "
-          "workflow gives. Change nothing else, and commit nothing.")
+PROMPT = ("Read comms/inbox/ in your own folder first and act on any item there, then "
+          "audit the manuscript at ../manuscript/ against the document you maintain, "
+          "following your own rules and ../shared_resources/audit_workflow.md. Write "
+          "what you find into output/{name}_audit.md in the table that workflow gives. "
+          "You may also write output/{name}.md, the document you maintain, and "
+          "output/commit_message.txt saying why you changed it. Write nothing else, "
+          "and run no Git command.")
 
 
 def fail(message):
