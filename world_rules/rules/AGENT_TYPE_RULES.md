@@ -20,4 +20,4 @@
 
 * WOR-D01: Write each world rule as a requirement that can be checked against a passage, with an identifier of its own that does not change while the rule exists.
 * WOR-D02: Write a rule as what is true of this world, not as what the story should do about it.
-* WOR-D03: Add a rule only where the story already relies on it, and say in the commit message what in the manuscript it was drawn from.
+* WOR-D03: Add a rule only where the story already relies on it, and say in `output/commit_message.txt` what in the manuscript it was drawn from.

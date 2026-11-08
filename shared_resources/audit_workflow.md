@@ -42,5 +42,5 @@ One pass of the five auditors over one state of the manuscript, from the commit 
 ## Closing
 
 * RND-C01: Each auditor reads the new manuscript against its own findings from this round and says, in its notes, which were carried out and which were not.
-* RND-C02: An auditor that wants its governing document changed by what this round found changes it then, in its own commit, before the next round starts.
-* RND-C03: A round is closed when the manuscript is committed, every auditor has answered, and the register has been read by the user.
+* RND-C02: An auditor that wants its governing document changed by what this round found changes it then, before the next round starts, and says why in `output/commit_message.txt`.
+* RND-C03: A round is closed when the manuscript is committed, every auditor has answered, the register has been read by the user, and `commit_round.py` has committed each agent's folder.

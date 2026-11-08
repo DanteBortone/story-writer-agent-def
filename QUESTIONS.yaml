@@ -167,3 +167,27 @@ questions:
     document of their own name, so the editor is driven and never run in a round. What
     is not built: no project manager, because one story with the author present needs a
     command rather than an agent to keep things moving.
+
+- id: SW8
+  question: Who commits what a round changed?
+  state: decided
+  decision: >-
+    A script outside the containers, `shared_resources/commit_round.py`, one commit per
+    agent folder, authored by that agent. No agent runs a Git command, and no container
+    is given the repository. An agent says why it changed its document in
+    `output/commit_message.txt`, and that line becomes the commit's message.
+  decided_by: the user
+  date: '2026-11-07'
+  note: >-
+    What prompted it: the editor asked to control the story's repository, and the
+    request turned up a fault in the rules written that morning. Three of them told an
+    agent to commit the document it maintains while holding a lock, and no container is
+    bound the repository, so none of the three could be obeyed by any of the six agents.
+    Why not give it to the editor: it would become the one agent that proposes a change
+    and writes the record of what was done, which is the independence the editor is kept
+    out of scheduling to protect, and it would be committing the other agents' documents
+    as well. Consequences: `STO-V02` now forbids a Git command outright, `STO-V03` asks
+    for the message file instead and `STO-V04` keeps that message to the agent's own
+    document, superseding the lock, which has nothing left to protect; the type rules
+    that told an auditor to commit in its own commit say the same thing through the
+    message file; the round is closed by running the script, which the workflow says.
