@@ -26,3 +26,5 @@ Five agent types audit a manuscript, each maintaining one document and auditing 
 ```bash
 python3 shared_resources/run_round.py ../stories/known --print
 ```
+
+Three ways to run the auditors, all from the same script: with no flag it starts every auditor unattended and merges their audits; `--only NAME` runs one; `--remote` prints one command per auditor for a session you drive yourself, from a terminal, a browser or a phone. A session you drive signs in from its own Claude home, because Claude Code refuses Remote Control to a session a setup token authenticated.

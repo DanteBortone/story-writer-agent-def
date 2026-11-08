@@ -109,21 +109,30 @@ def mark(rows):
                 marker.touch()
 
 
-def command(story, name, token, image, write_markers=True):
+def command(story, name, token, image, write_markers=True, remote=None):
+    """The one `docker run` for an auditor. With `remote` it is a session you drive from
+    a phone or a browser instead of an unattended run: Claude Code refuses the Remote
+    Control bridge to a session a setup token authenticated, so such a session signs in
+    from its own /claude_home and is given a terminal, and no prompt is passed."""
     rows = binds(story, name)
     if write_markers:
         mark(rows)
-    cmd = ["docker", "run", "--rm", "-i",
+    cmd = ["docker", "run", "--rm", "-it" if remote else "-i",
            "-v", f"{story.parent.parent}/system/homes/{name}:/claude_home:rw"]
     for src, dst, mode in rows:
         cmd += ["-v", f"{src}:{dst}:{mode}"]
-    cmd += ["--env", f"CLAUDE_CODE_OAUTH_TOKEN={token}",
+    if not remote:
+        cmd += ["--env", f"CLAUDE_CODE_OAUTH_TOKEN={token}"]
+    cmd += [
             "--env", f"AGENT_WORKDIR={WORKDIR}/{name}",
             # The agent works in its own folder, where its CLAUDE.md is: a session
             # started a level up reads no rule file at all.
-            "-w", f"{WORKDIR}/{name}", image,
-            "-p", PROMPT.format(name=name), "--permission-mode", "dontAsk",
-            "--allowedTools", TOOLS]
+            "-w", f"{WORKDIR}/{name}", image]
+    if remote:
+        cmd += ["--remote-control", f"{remote}{name}"]
+    else:
+        cmd += ["-p", PROMPT.format(name=name), "--permission-mode", "dontAsk",
+                "--allowedTools", TOOLS]
     return cmd
 
 
@@ -133,6 +142,10 @@ def main(argv=None):
     ap.add_argument("--print", dest="show", action="store_true",
                     help="print each container's command and start nothing")
     ap.add_argument("--only", help="run the one auditor of this name")
+    ap.add_argument("--remote", nargs="?", const="Known-", metavar="PREFIX",
+                    help="print the command for a session you drive from a phone or a "
+                         "browser, one per auditor, each named with this prefix; it "
+                         "starts nothing, because each one wants a terminal of its own")
     # The same image the Meta-Agent's own launcher starts, which AGENT_IMAGE names on
     # a machine that has moved off the default tag.
     ap.add_argument("--image", default=os.environ.get("AGENT_IMAGE", "agent_base:0.1.21"))
@@ -147,6 +160,13 @@ def main(argv=None):
         if a.only not in names:
             fail(f"{a.only} is not one of {', '.join(names)}")
         names = [a.only]
+
+    if a.remote:
+        for name in names:
+            cmd = command(story, name, "", a.image, remote=a.remote)
+            print(f"\n# {name}, in a terminal of its own\n"
+                  + " \\\n  ".join(shlex.quote(c) for c in cmd))
+        return 0
 
     token = ""
     if not a.show:
