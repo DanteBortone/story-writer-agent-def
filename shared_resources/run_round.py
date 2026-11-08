@@ -30,6 +30,7 @@ import pathlib
 import shlex
 import subprocess
 import sys
+import time
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import merge_audits  # noqa: E402
@@ -223,6 +224,14 @@ def main(argv=None):
                  f"it there, and a container will stop at a sign-in nobody is watching "
                  f"until you do (STORY_TOKEN names it elsewhere)")
         token = path.read_text().strip()
+        # A setup token is long-lived but not forever, and the failure when it expires
+        # is five containers refusing to authenticate at once. The file's age is the
+        # only thing readable from here, so it is what gets reported.
+        days = int((time.time() - path.stat().st_mtime) / 86400)
+        if days > 300:
+            print(f"note: the token in {path} was written {days} days ago; if a "
+                  f"container cannot authenticate, make a new one with "
+                  f"`claude setup-token`")
 
     started = {}
     for name in names:
@@ -232,7 +241,13 @@ def main(argv=None):
             print(f"\n# {name}\n" + " \\\n  ".join(shlex.quote(c) for c in cmd))
             continue
         log = (story / name / "output" / "session.log").open("w")
-        started[name] = (subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT), log)
+        try:
+            started[name] = (subprocess.Popen(cmd, stdout=log,
+                                              stderr=subprocess.STDOUT), log)
+        except FileNotFoundError:
+            log.close()
+            fail("docker is not on PATH: start Docker Desktop, or run this on the host "
+                 "rather than inside a container")
     if a.show:
         return 0
 
