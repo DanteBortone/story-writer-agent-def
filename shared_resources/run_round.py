@@ -130,19 +130,23 @@ def mark(rows):
                 marker.touch()
 
 
-def command(story, name, token, image, write_markers=True, remote=None):
-    """The one `docker run` for an auditor. With `remote` it is a session you drive from
-    a phone or a browser instead of an unattended run: Claude Code refuses the Remote
-    Control bridge to a session a setup token authenticated, so such a session signs in
-    from its own /claude_home and is given a terminal, and no prompt is passed."""
+def command(story, name, token, image, write_markers=True, remote=None, talk=False):
+    """The one `docker run` for an agent.
+
+    `talk` is a session you type into, and `remote` one you also reach from a phone or a
+    browser. Both are given a terminal and no prompt, and neither is passed the setup
+    token: Claude Code refuses the Remote Control bridge to a session that token
+    authenticated, and a session you sit with signs in from its own /claude_home anyway.
+    With neither, it is the unattended run of a round.
+    """
     rows = binds(story, name)
     if write_markers:
         mark(rows)
-    cmd = ["docker", "run", "--rm", "-it" if remote else "-i",
+    cmd = ["docker", "run", "--rm", "-i" if not (remote or talk) else "-it",
            "-v", f"{story.parent.parent}/system/homes/{name}:/claude_home:rw"]
     for src, dst, mode in rows:
         cmd += ["-v", f"{src}:{dst}:{mode}"]
-    if not remote:
+    if not (remote or talk):
         cmd += ["--env", f"CLAUDE_CODE_OAUTH_TOKEN={token}"]
     cmd += [
             "--env", f"AGENT_WORKDIR={WORKDIR}/{name}",
@@ -151,6 +155,8 @@ def command(story, name, token, image, write_markers=True, remote=None):
             "-w", f"{WORKDIR}/{name}", image]
     if remote:
         cmd += ["--remote-control", f"{remote}{name}"]
+    elif talk:
+        pass                      # a session you type into takes no prompt and no flags
     else:
         cmd += ["-p", PROMPT.format(name=name), "--permission-mode", "dontAsk",
                 "--allowedTools", TOOLS]
@@ -163,6 +169,10 @@ def main(argv=None):
     ap.add_argument("--print", dest="show", action="store_true",
                     help="print each container's command and start nothing")
     ap.add_argument("--only", help="run the one auditor of this name")
+    ap.add_argument("--talk", action="store_true",
+                    help="a session you type into: with --only it starts there and then, "
+                         "and without one it prints a command per agent, since each "
+                         "wants a terminal of its own")
     ap.add_argument("--remote", nargs="?", const="Known-", metavar="PREFIX",
                     help="print the command for a session you drive from a phone or a "
                          "browser, one per auditor, each named with this prefix; it "
@@ -176,15 +186,25 @@ def main(argv=None):
     if not (story / "manuscript").is_dir():
         fail(f"{story} holds no manuscript/, so it is not a story folder")
     root = story.parent.parent
-    names = agents(story) if a.remote else auditors(story)
+    names = agents(story) if (a.remote or a.talk) else auditors(story)
     if a.only:
         if a.only not in names:
             fail(f"{a.only} is not one of {', '.join(names)}")
         names = [a.only]
 
-    if a.remote:
+    if a.talk and a.only:
+        cmd = command(story, a.only, "", a.image, talk=True)
+        print(f"starting {a.only}: type to it, and /exit when you are done")
+        try:
+            os.execvp(cmd[0], cmd)    # its terminal becomes this one
+        except FileNotFoundError:
+            fail("docker is not on PATH: start Docker Desktop, or run this on the host "
+                 "rather than inside a container")
+
+    if a.remote or a.talk:
         for name in names:
-            cmd = command(story, name, "", a.image, remote=a.remote)
+            cmd = command(story, name, "", a.image,
+                          remote=a.remote if a.remote else None, talk=a.talk)
             print(f"\n# {name}, in a terminal of its own\n"
                   + " \\\n  ".join(shlex.quote(c) for c in cmd))
         return 0
