@@ -49,6 +49,9 @@ HEADINGS = {
 }
 NEEDED = ("paragraph", "wrong")
 
+# Why an audit holds no finding, where the table it holds is one this can read.
+NOTHING = "raised no finding"
+
 
 def table_cells(line):
     """One Markdown table row as its cells, or None where the line is not one."""
@@ -105,13 +108,21 @@ def findings_in(text):
         return found, None
     if not saw_table:
         return [], "holds no table row"
+    if mapped is not None:
+        return [], NOTHING
     return [], ("holds a table whose header this does not know: name the columns as the "
                 "round's workflow gives them")
 
 
 def findings(story):
-    """One list of findings, each knowing the auditor whose folder it was read from."""
-    collected, unreadable = [], []
+    """One list of findings, each knowing the auditor whose folder it was read from.
+
+    Beside it, the auditors whose audit could not be read, and the auditors who wrote a
+    table this can read and put no row in it. The third list is not the second: an audit
+    with the round's own header and no findings is a round's clean result, and reporting
+    it as unreadable sends the auditor looking for a fault in a file that has none.
+    """
+    collected, unreadable, silent = [], [], []
     for folder in sorted(d for d in story.iterdir() if (d / "output").is_dir()):
         # An agent that keeps no document of its own name audits nothing, so it is not
         # missing from a round: the editor is the one such agent today.
@@ -122,13 +133,16 @@ def findings(story):
             unreadable.append((folder.name, "wrote no audit this round"))
             continue
         found, why = findings_in(path.read_text())
+        if why == NOTHING:
+            silent.append(folder.name)
+            continue
         if why:
             unreadable.append((folder.name, f"{path.name} {why}"))
             continue
         for finding in found:
             finding["auditor"] = folder.name
             collected.append(finding)
-    return collected, unreadable
+    return collected, unreadable, silent
 
 
 def in_order(finding):
@@ -140,7 +154,7 @@ def in_order(finding):
     return (not numbers, numbers, finding["paragraph"], finding["auditor"])
 
 
-def register(story, commit, collected, unreadable):
+def register(story, commit, collected, unreadable, silent=()):
     shared = {}
     for finding in collected:
         shared.setdefault(finding["paragraph"], []).append(finding["auditor"])
@@ -162,6 +176,10 @@ def register(story, commit, collected, unreadable):
     if unreadable:
         lines += ["", "## What was not read", ""]
         lines += [f"* **{name}**: {why}." for name, why in unreadable]
+    if silent:
+        lines += ["", "## Who raised nothing", ""]
+        lines += [f"* **{name}**: wrote its table and put no row in it, so it raised no "
+                  f"finding this round." for name in silent]
     lines += ["", "The statuses run `PROPOSED` to `ACCEPTED` or `REJECTED`, then "
               "`IMPLEMENTED`, then `VERIFIED`. A rejected row stays here with its reason.",
               ""]
@@ -186,9 +204,10 @@ def main(argv=None):
     if not (story / "manuscript").is_dir():
         sys.exit(f"merge_audits: {story} holds no manuscript/, so it is not a story folder")
 
-    collected, unreadable = findings(story)
+    collected, unreadable, silent = findings(story)
     out = pathlib.Path(a.out) if a.out else story / "findings_register.md"
-    out.write_text(register(story, head_commit(story), collected, unreadable))
+    out.write_text(register(story, head_commit(story), collected, unreadable,
+                            silent))
     shared = sum(1 for p, who in
                  {f["paragraph"]: {g["auditor"] for g in collected
                                    if g["paragraph"] == f["paragraph"]}
@@ -198,6 +217,8 @@ def main(argv=None):
           f"{shared} paragraph(s) more than one auditor wrote about")
     for name, why in unreadable:
         print(f"  not read: {name}: {why}")
+    for name in silent:
+        print(f"  no finding: {name}")
     return 0
 
 

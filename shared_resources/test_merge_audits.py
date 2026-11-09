@@ -115,6 +115,21 @@ def main():
         expect(len([l for l in text.splitlines() if l.startswith("| F-")]) == 4,
                "and the other four auditors' findings still come through")
 
+        malformed.write_text(
+            "# What I found\n\nNothing this round.\n\n"
+            "| Paragraph | Quote | Requirement | What is wrong | Proposed change | "
+            "Weight |\n| --- | --- | --- | --- | --- | --- |\n")
+        M.main([str(story), "-o", str(out)])
+        text = out.read_text()
+        expect("Who raised nothing" in text and "**style**" in text,
+               "an auditor that wrote its own table and put no row in it is named as "
+               "having raised nothing")
+        expect("header this does not know" not in text,
+               "and is not reported as an audit whose header could not be read, which "
+               "sends it looking for a fault in a file that has none")
+        expect(len([l for l in text.splitlines() if l.startswith("| F-")]) == 4,
+               "and the four auditors that did find something still come through")
+
     # The four shapes the auditors actually wrote, which the merge reads by header.
     SHAPES = {
         "world_rules": ("| Paragraph | Quote | Requirement | What is wrong | "

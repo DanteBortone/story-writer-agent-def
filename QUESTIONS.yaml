@@ -296,3 +296,22 @@ questions:
     needed". Consequences: the ignore line is gone, the story's README says the register
     is tracked, and one 12K file is replaced in place each round rather than
     accumulating.
+
+- id: SW13
+  question: Does the domain carry a starting kit that makes a new story's folders, rule
+    files and blank documents?
+  state: on_hold
+  ask_after: the author names a second story, or this story's folder shape and rule tiers
+    stop changing
+  decision: ''
+  note: >-
+    What prompted it: three of the files a new story needs have templates here, the
+    author's decisions file, the register and a brief, and the rest do not, so a second
+    story would be made by copying "Known" and deleting its content, which carries this
+    story's rulings into the next one. The author declined to build it yet: "let's build
+    the starting kit when it's time to start a new story. we're still figureing out a lot
+    here with this initial sotry". A kit cut now would fix a shape that is still moving:
+    the author's decisions file moved into a folder of its own on 2026-11-08, the editor
+    gained write access to two of its tables, and what the editor's own folder may hold
+    changed on 2026-11-09. What makes it decidable: a second story, or a stretch in which
+    the layout stops changing.
