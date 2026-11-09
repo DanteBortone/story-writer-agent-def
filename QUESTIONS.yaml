@@ -6,11 +6,14 @@
 # rewritten; a reversal is a new record whose `replaces` names the one it supersedes.
 #
 # The decisions about the general machinery every domain reads stay in the Meta-Agent's
-# own QUESTIONS.yaml. The five written there before this file existed are here now, as
-# SW14 to SW18, each keeping its text and naming the number it carried there in
-# `moved_from`: the general repository is shared with the lab and carries the machinery
-# and what the two machines must coordinate, and no detail of a domain like this one
-# (MQ132).
+# own QUESTIONS.yaml, and a decision about how this domain's work is done lives here: a
+# record moves when another domain would answer the same question differently, and it
+# stays there when another domain would want the same answer.
+#
+# `was:` on a record is the number it carried in the general file before it moved. Every
+# domain's file reads the same way, so a session that has read one can read the next.
+# The five written there before this file existed are here as SW14 to SW18, each with
+# its text untouched (MQ132).
 
 questions:
 - id: SW1
@@ -318,7 +321,7 @@ questions:
     the layout stops changing.
 
 - id: SW14
-  moved_from: MQ130
+  was: MQ130
   question: Who settles two auditors' notes on the same passage that cannot both be carried out?
   state: decided
   decision: >-
@@ -339,7 +342,7 @@ questions:
     writer.
 
 - id: SW15
-  moved_from: MQ120
+  was: MQ120
   question: Who edits a story document, the auditor that audits against it or the user?
   state: decided
   decision: >-
@@ -359,7 +362,7 @@ questions:
     way an auditor can retire a finding by changing the rule it found against.
 
 - id: SW16
-  moved_from: MQ121
+  was: MQ121
   question: Where does the story writing domain's definition repository live on the Mac?
   state: decided
   decision: >-
@@ -381,7 +384,7 @@ questions:
     aligned with the name in force.
 
 - id: SW17
-  moved_from: MQ122
+  was: MQ122
   question: Where do a story's own documents live?
   state: decided
   decision: >-
@@ -401,7 +404,7 @@ questions:
     it.
 
 - id: SW18
-  moved_from: MQ123
+  was: MQ123
   question: Does an auditor's edit to the document it audits against need approval before the next round?
   state: decided
   decision: >-
