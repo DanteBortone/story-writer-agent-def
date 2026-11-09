@@ -248,3 +248,51 @@ questions:
     refuses a story whose file is still at its top, `test_binds.py` checks the modes,
     and the author's own commit still carries the file because `decisions/` is in no
     agent's folder, so the note in the row is what records who wrote it.
+
+- id: SW11
+  question: What becomes of a brief and its read-backs once the story carries the change?
+  state: decided
+  decision: >-
+    They are deleted. A brief and every read-back of it go as soon as each auditor's
+    part is in the document that auditor keeps and the manuscript carries the passages
+    the brief asked for, and Git's history is the only copy kept. A brief whose
+    passages the manuscript does not yet carry stays, because that brief is what tells
+    the writer which passages do not exist and the register does not ask for them. The
+    editor's `output/` therefore holds only live work and the writer's instructions, and
+    the rules that carry it are `EDI-B08` and `EDI-R04` to `EDI-R06`.
+  decided_by: the user
+  date: '2026-11-09'
+  note: >-
+    What prompted it: the folder had reached 156K in fourteen tracked files, more than
+    the manuscript's 136K, and eleven of them were plans already carried out or
+    read-backs of rounds already closed. Every auditor's container is given that folder
+    read-only at `story_sources/<agent>/`, so all five were handed last week's plans
+    each round and could act on one as though it were live, while work is meant to reach
+    an auditor only through its own inbox (`RND-B02`). The author's words: "i don't need
+    to keep old plans. as soon as they are done they can go ... i only need to keep
+    whats needed". Consequences: ten files were deleted in this pass, the brief on
+    contempt for OFF people and the brief on Ruth's place in the cancer study stay
+    because each still has a passage the manuscript lacks, and a lasting lesson from a
+    brief is written into the editor's own rule file or roll-up before the brief goes
+    (`EDI-R05`).
+
+- id: SW12
+  question: Is the findings register tracked, now that the writer reads the repository?
+  state: decided
+  decision: >-
+    It is tracked. The register is the fourth thing the writer is told to read, and an
+    outside writing agent works from a clone of the story and sees nothing that is not
+    committed, so a register Git ignores is a register the writer never gets. This
+    reverses the part of `SW2` that put `findings_register.md` on the story's ignore
+    list; the rest of `SW2` stands, and each auditor's own audit file stays untracked
+    because the register carries every finding merged.
+  decided_by: the user
+  date: '2026-11-09'
+  note: >-
+    What prompted it: the register had been force-added by hand to get it onto the
+    branch the writer worked from, so the file was tracked while the story's ignore list
+    and its README both said it was not. The author's words: "i suppose they will have
+    to be in the repo or else the writer never sees them, but i only need to keep wahts
+    needed". Consequences: the ignore line is gone, the story's README says the register
+    is tracked, and one 12K file is replaced in place each round rather than
+    accumulating.

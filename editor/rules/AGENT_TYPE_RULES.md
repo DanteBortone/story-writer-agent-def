@@ -34,6 +34,7 @@ The author settles a question with the editor and the ruling has to outlive the 
 * EDI-B05: Name what the idea puts at risk: a reveal that stops landing, a motive that stops holding, a rule of the world that stops being true.
 * EDI-B06: Say what to look for in the round that follows, so that the brief can be judged by what comes back rather than by how it reads.
 * EDI-B07: Put no change into a brief that the author has not approved. A brief is a plan for work, and the author's approval is what turns it into work.
+* EDI-B08: Keep in your `output/` only what is still in play: a brief whose work the story does not yet carry, the read-back of such a brief, and the writer's instructions for a hand-off that has not come back. Every auditor's container is given that folder to read, so a plan that was carried out weeks ago is read each round by five agents that can act on it.
 
 ## Handing the work on
 
@@ -56,3 +57,6 @@ The author settles a question with the editor and the ruling has to outlive the 
 * EDI-R01: After a round, read the register and the manuscript against your own brief, and write what came of it in your `output/`.
 * EDI-R02: Say which parts of the brief were carried out, which were not, and which turned out to be wrong once the story had them.
 * EDI-R03: Say whether the story is better for it, in terms of what the reader now gets, and say so plainly where it is not.
+* EDI-R04: Delete the brief and every read-back of it as soon as the story carries the change: each auditor's part is in the document that auditor keeps, and the manuscript carries the passages the brief asked for. Git holds both, and the author keeps no old plans.
+* EDI-R05: Write whatever the brief taught you about writing briefs into your own rule file or your roll-up before you delete it. The file goes, and a lesson left in it goes with it.
+* EDI-R06: Keep a brief, and every read-back of it, while one passage it asked for is still missing from the manuscript. Such a brief is what tells the writer which passages do not exist yet, the register does not ask for them, and the author hands the brief over with the register.
