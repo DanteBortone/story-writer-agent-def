@@ -6,10 +6,11 @@
 # rewritten; a reversal is a new record whose `replaces` names the one it supersedes.
 #
 # The decisions about the general machinery every domain reads stay in the Meta-Agent's
-# own QUESTIONS.yaml, and the five written there before this file existed stay there:
-# who settles conflicting notes (MQ119), who edits a document (MQ120), where the
-# definitions and the story live (MQ121, MQ122), and committing without prior approval
-# (MQ123).
+# own QUESTIONS.yaml. The five written there before this file existed are here now, as
+# SW14 to SW18, each keeping its text and naming the number it carried there in
+# `moved_from`: the general repository is shared with the lab and carries the machinery
+# and what the two machines must coordinate, and no detail of a domain like this one
+# (MQ132).
 
 questions:
 - id: SW1
@@ -315,3 +316,108 @@ questions:
     gained write access to two of its tables, and what the editor's own folder may hold
     changed on 2026-11-09. What makes it decidable: a second story, or a stretch in which
     the layout stops changing.
+
+- id: SW14
+  moved_from: MQ130
+  question: Who settles two auditors' notes on the same passage that cannot both be carried out?
+  state: decided
+  decision: >-
+    The user. The script that merges a round's notes marks every conflict it finds in
+    the register, and the user rules on each one before the approved notes go to the
+    external writer. A Story Editor agent that rules between the auditors may be added
+    later: it would read the same merged register and change nothing else in the round.
+  decided_by: the user
+  date: '2026-11-07'
+  note: >-
+    What prompted it: the story writing domain's plan, where five auditors each audit
+    the manuscript "Known" against one source file they maintain, so two can mark the
+    same passage and ask for changes that exclude each other. Why the user rather than
+    an agent: nothing yet measures how often the five conflict, and an agent that rules
+    between them decides what counts as a violation, which is what each auditor's own
+    source file is for. Consequences: the merge script has to detect and mark a
+    conflict, not only merge, and a round stops for the user between the notes and the
+    writer.
+
+- id: SW15
+  moved_from: MQ120
+  question: Who edits a story document, the auditor that audits against it or the user?
+  state: decided
+  decision: >-
+    Each auditor edits the one document it audits the manuscript against, and no other.
+    The user neither maintains those files nor relays the edits.
+  decided_by: the user
+  date: '2026-11-07'
+  note: >-
+    What prompted it: the plan had the user editing the master files, with the style
+    auditor allowed to propose but not make a change to the general style file, and the
+    user settled the opposite. Consequences: every source file is the writing of the
+    agent that audits against it, so each one is Git-tracked in the story folder and
+    every edit is readable as a diff; the style auditor's first pass splits the story's
+    style file into the general part and the part particular to "Known" and keeps both
+    from then on. Open with it: whether an edit an auditor makes to its own source file
+    needs the user's approval before the next round audits against it, which is the one
+    way an auditor can retire a finding by changing the rule it found against.
+
+- id: SW16
+  moved_from: MQ121
+  question: Where does the story writing domain's definition repository live on the Mac?
+  state: decided
+  decision: >-
+    Beside the Meta-Agent's clone, as its own Git repository named
+    `story_writing_agent_def`, which is where the analysis domain's definitions sit
+    beside the same `meta/` on the cluster. The Docker launcher binds it at
+    `/managed/story_writing_agent_def`, read-write, and only when the folder is there.
+  decided_by: the user
+  date: '2026-11-07'
+  note: >-
+    What prompted it: the plan had no place for the domain, and this container bound
+    nothing of one. Why beside the clone rather than inside it: the layout decision gives
+    each domain one repository of its own (`MQ75`), so a machine that writes no stories
+    clones none of the story machinery, and the name is the one the job system's registry
+    resolves, `<domain>_agent_def` for the domain `story_writing`. Consequences:
+    `tools/run_meta_docker.sh` carries the bind and writes the marker the guard wants on
+    a writable bind under `/managed`; `docs/layout.md` names the folder
+    `story_agent_def/` in its line about a machine that writes stories and is to be
+    aligned with the name in force.
+
+- id: SW17
+  moved_from: MQ122
+  question: Where do a story's own documents live?
+  state: decided
+  decision: >-
+    In one Git repository for that story, under a `stories/` folder beside the
+    Meta-Agent's clone, which is what the layout gives a project. The manuscript, the
+    five auditors' source files, the note templates and the story's own rules are
+    tracked there. The launcher binds `stories/` at `/managed/stories`.
+  decided_by: the user
+  date: '2026-11-07'
+  note: >-
+    What prompted it: the story's files arrived in `known_files/` inside the Meta-Agent's
+    own clone, untracked, where no history of an auditor's edit could be kept and where
+    every machine cloning this repository would carry them. Consequences: the files move
+    out of the clone into `stories/known/`, and that repository's first commit is the
+    state they arrived in, so every later edit by an auditor reads as a diff against it;
+    the Word lock file `~$ory_sequence_v7.docx` and the `.DS_Store` files are left out of
+    it.
+
+- id: SW18
+  moved_from: MQ123
+  question: Does an auditor's edit to the document it audits against need approval before the next round?
+  state: decided
+  decision: >-
+    No. The agent that maintains a document edits it and commits it in the story's
+    repository, and the user reads the change as a diff afterwards.
+  decided_by: the user
+  date: '2026-11-07'
+  note: >-
+    What prompted it: who edits the story documents (`MQ120`) leaves an auditor able to
+    retire its own finding by changing the rule it found against, which no other auditor
+    in the round would see, so the question was whether an edit waits for the user.
+    Consequences: each source file's history is the record, so a commit names the agent
+    and holds one document's change, and a commit that touches a document the committing
+    agent does not maintain is the fault to catch; the auditors of a round run in turn,
+    one container at a time, so two of them never hold the same index. What is not
+    settled here: whether a later round's notes are read against the version of a source
+    file the earlier notes were written against, which the round's own procedure has to
+    say.
+
