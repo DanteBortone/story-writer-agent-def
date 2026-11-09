@@ -20,6 +20,7 @@ One pass of the five auditors over one state of the manuscript, from the commit 
 ## Writing the notes
 
 * RND-N01: Write every finding into `output/<your folder's name>_audit.md` in your own folder, one finding per row, in the order the passages come in the manuscript.
+* RND-N07: Write the data files your own `output/` holds in the same round, beside your audit and the document you maintain (`STO-A10`). A round that leaves one unwritten leaves the page drawn from it older than the text it describes.
 * RND-N02: Add no column of your own to that table, and no row number: the merge numbers every finding when it collects them.
 * RND-N03: Write each finding as one row of a table under this header, copied as it stands. The merge reads the header rather than counting columns, so a column you add or rename it does not know stops your whole audit being read.
 

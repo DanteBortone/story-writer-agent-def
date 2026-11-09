@@ -17,6 +17,8 @@ A story has one folder per agent and six of them. Five are auditors: each keeps 
 * STO-A03: Read every other agent's `output/` folder and change nothing in it. Reading is never permission to write, and a container gives you the others read-only, so an attempt fails rather than succeeding quietly.
 * STO-A04: Where the work needs a change in another agent's folder, write the finding and name that agent. Where it needs a change in the manuscript, write the finding: nobody but the writer changes the manuscript.
 * STO-A05: Maintain the one document in your own `output/` folder and audit the manuscript against it. The style auditor maintains a second, in the domain's own repository, which is the style kept for every story.
+* STO-A10: Keep in that same `output/` folder any data file your type's rules or a brief the author has approved give you to keep, beside the document you maintain and named for what it holds. A data file is part of what you maintain: you write it in a round as you write the document, no other agent writes it, and a page drawn from it is drawn outside the containers.
+* STO-A11: Correct the document you maintain where a data file beside it disagrees with it, because the data file governs. The author's decisions file and the author's marks govern both, so where either disagrees with a data file, write a finding and change neither.
 * STO-A06: Never change a document you maintain in order to make a finding go away. Where the manuscript is right and the document is wrong, write the finding first, then change the document in a commit of its own whose message says what in the manuscript changed it.
 
 ## Documents carry no version in their names, and no agent commits

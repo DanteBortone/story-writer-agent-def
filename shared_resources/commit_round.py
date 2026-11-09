@@ -98,6 +98,11 @@ def main(argv=None):
     if rest:
         print(f"\n{len(rest)} path(s) outside any agent's folder, which are yours to "
               f"commit: {', '.join(sorted(rest)[:6])}")
+        # The whole command, with the message it refuses to run without. Naming the
+        # paths and leaving the reader to assemble the line cost three tries one
+        # morning, and `run_round.py` already prints it this way.
+        print(f"  python3 shared_resources/author_commit.py {a.story} "
+              f'-m "what you changed"')
     print(f"\n{made} commit(s)")
     return 0
 

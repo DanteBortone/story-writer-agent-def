@@ -70,7 +70,6 @@ def main():
                "a dry run commits nothing")
         expect("world_rules.md" not in said.split("outside any agent")[-1],
                "and does not report a path it would commit as the author's as well")
-
         C.main([str(story)])
         log = git(story, "log", "--format=%an|%s")
         lines = [l for l in log.splitlines() if l.strip()]
@@ -96,7 +95,16 @@ def main():
                "nothing of that agent's is left uncommitted")
 
         (story / "manuscript" / "known.md").write_text("# KNOWN\n\n**[C01-P001]** Two.\n")
-        C.main([str(story)])
+        said = io.StringIO()
+        with contextlib.redirect_stdout(said):
+            C.main([str(story)])
+        said = said.getvalue()
+        print(said, end="")
+        # The remedy is the whole command. Naming the paths and leaving the author to
+        # assemble the line ends in a refusal for the message it cannot run without.
+        expect("author_commit.py" in said and '-m "what you changed"' in said,
+               "and the line it leaves for the author is the whole command, message and "
+               "all")
         expect("known.md" in git(story, "status", "--porcelain")
                and len(git(story, "log", "--oneline", "--", "manuscript").split("\n")) == 2,
                "a change outside every agent's folder is left for the author, so the "
