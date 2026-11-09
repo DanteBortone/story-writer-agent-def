@@ -11,6 +11,7 @@ shared_resources/     what every agent of this domain reads or runs
   findings_register_template.md   the shape of the merged note list
   run_round.py          starts one container per auditor and waits for them
   test_binds.py         checks what each container is given, and in which mode
+  test_draw_story_pages.py  checks the pages drawn from the data files
   merge_audits.py       collects their audits into the register, with its own checks
   check_manuscript.py   checks the manuscript the writer returns, with its own checks
   commit_round.py       commits each agent's folder after a round, with its own checks
@@ -18,6 +19,7 @@ shared_resources/     what every agent of this domain reads or runs
   author_commit.py      commits the author's own edits, outside a round
   author_decisions_template.md  the shape of a story's author_decisions.md
   diagrams/story_layout/  the folders, drawn as they were decided
+  diagrams/story_pages/   a page from each data file an auditor keeps, drawn by every round
   diagrams/story_commits/  what a story's repository holds, and whose commit holds it
 <type>/rules/AGENT_TYPE_RULES.md  one folder per agent type, eight of them
 reader_mind_map/reader_knowledge_procedure.md   the five passes that auditor makes

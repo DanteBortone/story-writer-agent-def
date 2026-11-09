@@ -449,7 +449,34 @@ def main(argv=None):
     print(f"{len(started)} auditor(s) finished")
     # The register is written even when an auditor wrote nothing: it names the auditor
     # that did, which is the only place that absence is visible.
-    return merge_audits.main([str(story)])
+    code = merge_audits.main([str(story)])
+    draw_pages(story)
+    return code
+
+
+def draw_pages(story):
+    """Redraw the page of every data file an auditor keeps, after the audits.
+
+    A round gives an auditor no shell (`STO-K04`), so the drawing happens out here, and
+    it happens at the end of every round so that a page is never older than the file it
+    came from. It is not part of the round's result: a drawing that fails leaves the
+    audits and the register as they are and says so, because a page is made again from a
+    file that is still there."""
+    script = (HERE / "shared_resources" / "diagrams" / "story_pages"
+              / "draw_story_pages.py")
+    print("\nthe pages drawn from the data files the auditors keep:")
+    try:
+        done = subprocess.run([sys.executable, str(script), str(story)],
+                              capture_output=True, text=True, timeout=300)
+    except (OSError, subprocess.SubprocessError) as why:
+        print(f"  no page was drawn: {why}")
+        return
+    for line in (done.stdout + done.stderr).splitlines():
+        print(f"  {line}" if not line.startswith("  ") else line)
+    if done.returncode:
+        print(f"  the drawing ended badly, exit {done.returncode}; the audits and the "
+              f"register are unaffected and the pages are made again by the next round, "
+              f"or by running that script on its own")
 
 
 if __name__ == "__main__":
