@@ -1,5 +1,7 @@
 STORY_LAYOUT.pdf
 STORY_LAYOUT.svg
+STORY_COMMITS.pdf
+STORY_COMMITS.svg
 .allow_agent_work
 .DS_Store
 __pycache__/

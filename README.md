@@ -17,7 +17,8 @@ shared_resources/     what every agent of this domain reads or runs
   marks.py              reads the author's marks, and says which are malformed
   author_commit.py      commits the author's own edits, outside a round
   author_decisions_template.md  the shape of a story's author_decisions.md
-  diagrams/story_layout/  the folders, drawn
+  diagrams/story_layout/  the folders, drawn as they were decided
+  diagrams/story_commits/  what a story's repository holds, and whose commit holds it
 <type>/rules/AGENT_TYPE_RULES.md  one folder per agent type, eight of them
 reader_mind_map/reader_knowledge_procedure.md   the five passes that auditor makes
 editor/brief_template.md                        the shape of a plan for one change
