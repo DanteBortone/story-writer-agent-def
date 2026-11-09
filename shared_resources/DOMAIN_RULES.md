@@ -65,6 +65,7 @@ The author locks text by marking it, in the manuscript and in any of the five do
 * STO-F03: Report a finding against the manuscript, never against another agent's document; where another agent's document is what is wrong, say so in the finding and name that agent.
 * STO-F04: State a finding's evidence. Where a finding rests on a reading the manuscript permits but does not compel, say that, and give the reading you think likelier.
 * STO-F05: Raise no finding outside what your own type's rules give you, however plain the fault: write it in your notes under the agent that owns it, and let the merge route it.
+* STO-F06: Write `remove` as the first word of the change you propose, where the change is to take a paragraph out, and say in the same cell what carries what it held. The check on the manuscript the writer returns reads that word, so a paragraph removed on the register's instruction is reported as asked for instead of as a paragraph lost; without it, a pass that did exactly what a blocking finding asked ends in a list of faults the author is told to ignore.
 
 ## The skills you read, and the name you sign
 
